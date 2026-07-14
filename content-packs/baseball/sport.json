@@ -1,0 +1,15 @@
+{
+  "id": "baseball",
+  "name": "Baseball",
+  "sportThemeId": "baseball-theme",
+  "defaultColorThemeId": "blue",
+  "checkIns": [
+    {
+      "key": "body_feel",
+      "label": "How's your body feeling today?",
+      "scoringType": "scale",
+      "scoringConfig": { "min": 1, "max": 5, "labels": ["Worn out", "Tired", "OK", "Good", "Great"] },
+      "frequency": "every_workout"
+    }
+  ]
+}

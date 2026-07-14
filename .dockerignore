@@ -1,0 +1,8 @@
+**/node_modules
+**/dist
+server/public
+data
+e2e
+*.md
+.git
+.claude

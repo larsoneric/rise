@@ -1,0 +1,52 @@
+[
+  {
+    "slug": "short-hop-scoops",
+    "sport": "baseball",
+    "name": "Short-Hop Scoops",
+    "description": "The signature first-base skill — picking short hops out of the dirt.",
+    "instructions": "Partner (or rebounder net) throws one-hoppers that land 1-2 feet in front of you from about 30 feet. Stretch toward the ball, glove out front, and work through the ball — don't stab at it. Funnel every pick to your chest. Count clean scoops; a bobble you recover doesn't count, a clean pick does.",
+    "scoringType": "count",
+    "scoringConfig": { "targetAttempts": 15, "label": "Clean scoops" },
+    "xpValue": 10
+  },
+  {
+    "slug": "footwork-around-the-bag",
+    "sport": "baseball",
+    "name": "Footwork Around the Bag",
+    "description": "First-base footwork pattern: find the bag, set your feet, stretch to the throw.",
+    "instructions": "Start in fielding position near first base (or a flat marker). On \"go\", sprint to the bag, find it with your right foot on the inside edge, square to the thrower, and stretch. Reset and repeat, alternating imaginary throw locations — left, right, high. 10 quality patterns per set.",
+    "scoringType": "reps",
+    "scoringConfig": { "unit": "reps", "targetValue": 10 },
+    "xpValue": 10
+  },
+  {
+    "slug": "glove-transfer-drill",
+    "sport": "baseball",
+    "name": "Glove Transfer Drill",
+    "description": "Fast, clean ball transfers from glove to throwing hand — the start of every double play.",
+    "instructions": "Self-toss or partner-toss a ball into your glove at chest height. Transfer to your throwing hand and get to a throwing position as fast as you can without fumbling. Count the transfer only if it's clean and your grip comes out across the seams. 15 reps per set.",
+    "scoringType": "reps",
+    "scoringConfig": { "unit": "reps", "targetValue": 15 },
+    "xpValue": 5
+  },
+  {
+    "slug": "tennis-ball-reaction-catches",
+    "sport": "baseball",
+    "name": "Tennis Ball Reaction Catches",
+    "description": "Hand-eye and reaction training with a tennis ball — soft hands under pressure.",
+    "instructions": "No glove. Partner stands 15 feet away and throws tennis balls at varying heights and speeds — or throw against a wall yourself and catch the rebound one-handed. Catch with soft fingers, giving with the ball. Count catches out of 20 throws.",
+    "scoringType": "count",
+    "scoringConfig": { "targetAttempts": 20, "label": "Catches made" },
+    "xpValue": 10
+  },
+  {
+    "slug": "fungo-grounders",
+    "sport": "baseball",
+    "name": "Fungo Grounders",
+    "description": "Live grounders at first base — reads, angles, and clean fielding, game-style.",
+    "instructions": "Parent or coach hits (or firmly throws) grounders to your first-base position: some right at you, some to each side. Work your pre-pitch hop, take the right angle, field with your glove out front, and finish each rep with the footwork to the bag. Count balls fielded cleanly out of 15.",
+    "scoringType": "count",
+    "scoringConfig": { "targetAttempts": 15, "label": "Fielded cleanly" },
+    "xpValue": 10
+  }
+]

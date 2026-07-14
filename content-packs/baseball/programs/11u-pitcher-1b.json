@@ -1,0 +1,1800 @@
+{
+  "slug": "11u-pitcher-1b",
+  "sport": "baseball",
+  "name": "11U Baseball Pitcher + First Base Development",
+  "description": "A 6-week, 5-day/week program for an 11U pitcher and first baseman: pitching mechanics and command, first base defense, athleticism, and arm health. Weeks 1-2 build mechanics and command at low throwing volume; bullpens begin week 3 and build gradually; strength, speed, and defense progress throughout.",
+  "durationWeeks": 6,
+  "daysPerWeek": 5,
+  "goals": [
+    {
+      "key": "velocity",
+      "label": "Increased velocity",
+      "metricKey": "pitch_velocity",
+      "targetValue": 55
+    },
+    {
+      "key": "command",
+      "label": "Better command",
+      "metricKey": "strike_percentage",
+      "targetValue": 65
+    },
+    {
+      "key": "pitching_mechanics",
+      "label": "Better pitching mechanics"
+    },
+    {
+      "key": "first_base_defense",
+      "label": "Better first base defense"
+    },
+    {
+      "key": "athleticism",
+      "label": "Better athleticism"
+    },
+    {
+      "key": "arm_health",
+      "label": "Arm health"
+    }
+  ],
+  "schedule": [
+    {
+      "week": 1,
+      "days": [
+        {
+          "dayKey": "mon",
+          "title": "Pitching Mechanics + Mobility",
+          "estimatedMinutes": 25,
+          "blocks": [
+            {
+              "label": "Warm-Up & Mobility",
+              "exercises": [
+                {
+                  "exerciseSlug": "band-shoulder-series",
+                  "sets": 2,
+                  "reps": 10
+                },
+                {
+                  "exerciseSlug": "arm-circles-warmup",
+                  "sets": 2,
+                  "reps": 15
+                },
+                {
+                  "exerciseSlug": "hip-mobility-flow",
+                  "sets": 1
+                }
+              ]
+            },
+            {
+              "label": "Mechanics",
+              "exercises": [
+                {
+                  "exerciseSlug": "wall-scoops",
+                  "sets": 3,
+                  "reps": 8
+                },
+                {
+                  "exerciseSlug": "towel-drill",
+                  "sets": 2,
+                  "reps": 10
+                },
+                {
+                  "exerciseSlug": "balance-point-drill",
+                  "sets": 2,
+                  "reps": 8
+                }
+              ]
+            },
+            {
+              "label": "Throwing",
+              "exercises": [
+                {
+                  "exerciseSlug": "throwing-drills-flat-ground",
+                  "sets": 1,
+                  "reps": 15
+                },
+                {
+                  "exerciseSlug": "mechanics-self-check",
+                  "sets": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayKey": "tue",
+          "title": "Strength + Athleticism",
+          "estimatedMinutes": 30,
+          "blocks": [
+            {
+              "label": "Warm-Up",
+              "exercises": [
+                {
+                  "exerciseSlug": "jump-rope",
+                  "sets": 1,
+                  "reps": 100
+                },
+                {
+                  "exerciseSlug": "worlds-greatest-stretch",
+                  "sets": 1,
+                  "reps": 5
+                }
+              ]
+            },
+            {
+              "label": "Strength",
+              "exercises": [
+                {
+                  "exerciseSlug": "goblet-squats",
+                  "sets": 3,
+                  "reps": 8
+                },
+                {
+                  "exerciseSlug": "push-up-ladder",
+                  "sets": 3,
+                  "reps": 6
+                },
+                {
+                  "exerciseSlug": "plank-series",
+                  "scoringOverride": {
+                    "targetValue": 30
+                  }
+                },
+                {
+                  "exerciseSlug": "slam-ball-throws",
+                  "sets": 3,
+                  "reps": 10
+                }
+              ]
+            },
+            {
+              "label": "Power & Speed",
+              "exercises": [
+                {
+                  "exerciseSlug": "agility-ladder-drills",
+                  "sets": 1,
+                  "reps": 4
+                },
+                {
+                  "exerciseSlug": "lateral-bounds",
+                  "sets": 2,
+                  "reps": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayKey": "wed",
+          "title": "First Base Defense + Catch",
+          "estimatedMinutes": 25,
+          "blocks": [
+            {
+              "label": "Warm-Up",
+              "exercises": [
+                {
+                  "exerciseSlug": "arm-circles-warmup",
+                  "sets": 2,
+                  "reps": 15
+                },
+                {
+                  "exerciseSlug": "wrist-forearm-stretch",
+                  "sets": 1
+                }
+              ]
+            },
+            {
+              "label": "First Base Defense",
+              "exercises": [
+                {
+                  "exerciseSlug": "short-hop-scoops",
+                  "scoringOverride": {
+                    "targetAttempts": 15
+                  }
+                },
+                {
+                  "exerciseSlug": "footwork-around-the-bag",
+                  "sets": 2,
+                  "reps": 10
+                },
+                {
+                  "exerciseSlug": "glove-transfer-drill",
+                  "sets": 2,
+                  "reps": 15
+                }
+              ]
+            },
+            {
+              "label": "Throwing",
+              "exercises": [
+                {
+                  "exerciseSlug": "catch-play",
+                  "scoringOverride": {
+                    "targetAttempts": 25
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayKey": "thu",
+          "title": "Command Day",
+          "estimatedMinutes": 25,
+          "blocks": [
+            {
+              "label": "Arm Care Warm-Up",
+              "exercises": [
+                {
+                  "exerciseSlug": "band-shoulder-series",
+                  "sets": 2,
+                  "reps": 10
+                },
+                {
+                  "exerciseSlug": "sleeper-stretch",
+                  "sets": 1
+                }
+              ]
+            },
+            {
+              "label": "Pitching",
+              "exercises": [
+                {
+                  "exerciseSlug": "balance-point-drill",
+                  "sets": 2,
+                  "reps": 8
+                },
+                {
+                  "exerciseSlug": "target-throws",
+                  "scoringOverride": {
+                    "targetAttempts": 15
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Finish",
+              "exercises": [
+                {
+                  "exerciseSlug": "mechanics-self-check",
+                  "sets": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayKey": "fri",
+          "title": "Athletic Movement + Catch",
+          "estimatedMinutes": 20,
+          "blocks": [
+            {
+              "label": "Warm-Up",
+              "exercises": [
+                {
+                  "exerciseSlug": "worlds-greatest-stretch",
+                  "sets": 1,
+                  "reps": 5
+                },
+                {
+                  "exerciseSlug": "thoracic-spine-rotations",
+                  "sets": 1,
+                  "reps": 10
+                }
+              ]
+            },
+            {
+              "label": "Movement",
+              "exercises": [
+                {
+                  "exerciseSlug": "single-leg-balance-hold",
+                  "scoringOverride": {
+                    "targetValue": 20
+                  }
+                },
+                {
+                  "exerciseSlug": "balance-beam-walk",
+                  "sets": 2,
+                  "reps": 2
+                },
+                {
+                  "exerciseSlug": "med-ball-rotational-toss",
+                  "sets": 2,
+                  "reps": 10
+                }
+              ]
+            },
+            {
+              "label": "Catch & Weekly Check",
+              "exercises": [
+                {
+                  "exerciseSlug": "catch-play",
+                  "scoringOverride": {
+                    "targetAttempts": 20
+                  }
+                },
+                {
+                  "exerciseSlug": "mobility-screen",
+                  "sets": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "days": [
+        {
+          "dayKey": "mon",
+          "title": "Pitching Mechanics + Mobility",
+          "estimatedMinutes": 25,
+          "blocks": [
+            {
+              "label": "Warm-Up & Mobility",
+              "exercises": [
+                {
+                  "exerciseSlug": "band-shoulder-series",
+                  "sets": 2,
+                  "reps": 10
+                },
+                {
+                  "exerciseSlug": "arm-circles-warmup",
+                  "sets": 2,
+                  "reps": 15
+                },
+                {
+                  "exerciseSlug": "hip-mobility-flow",
+                  "sets": 1
+                }
+              ]
+            },
+            {
+              "label": "Mechanics",
+              "exercises": [
+                {
+                  "exerciseSlug": "wall-scoops",
+                  "sets": 3,
+                  "reps": 8
+                },
+                {
+                  "exerciseSlug": "towel-drill",
+                  "sets": 2,
+                  "reps": 10
+                },
+                {
+                  "exerciseSlug": "balance-point-drill",
+                  "sets": 2,
+                  "reps": 8
+                }
+              ]
+            },
+            {
+              "label": "Throwing",
+              "exercises": [
+                {
+                  "exerciseSlug": "throwing-drills-flat-ground",
+                  "sets": 1,
+                  "reps": 20
+                },
+                {
+                  "exerciseSlug": "mechanics-self-check",
+                  "sets": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayKey": "tue",
+          "title": "Strength + Athleticism",
+          "estimatedMinutes": 30,
+          "blocks": [
+            {
+              "label": "Warm-Up",
+              "exercises": [
+                {
+                  "exerciseSlug": "jump-rope",
+                  "sets": 1,
+                  "reps": 100
+                },
+                {
+                  "exerciseSlug": "worlds-greatest-stretch",
+                  "sets": 1,
+                  "reps": 5
+                }
+              ]
+            },
+            {
+              "label": "Strength",
+              "exercises": [
+                {
+                  "exerciseSlug": "goblet-squats",
+                  "sets": 3,
+                  "reps": 8
+                },
+                {
+                  "exerciseSlug": "push-up-ladder",
+                  "sets": 3,
+                  "reps": 6
+                },
+                {
+                  "exerciseSlug": "plank-series",
+                  "scoringOverride": {
+                    "targetValue": 35
+                  }
+                },
+                {
+                  "exerciseSlug": "slam-ball-throws",
+                  "sets": 3,
+                  "reps": 10
+                }
+              ]
+            },
+            {
+              "label": "Power & Speed",
+              "exercises": [
+                {
+                  "exerciseSlug": "sixty-yard-dash",
+                  "scoringOverride": {
+                    "targetValue": 9.2
+                  }
+                },
+                {
+                  "exerciseSlug": "broad-jumps",
+                  "sets": 1,
+                  "reps": 5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayKey": "wed",
+          "title": "First Base Defense + Catch",
+          "estimatedMinutes": 25,
+          "blocks": [
+            {
+              "label": "Warm-Up",
+              "exercises": [
+                {
+                  "exerciseSlug": "arm-circles-warmup",
+                  "sets": 2,
+                  "reps": 15
+                },
+                {
+                  "exerciseSlug": "wrist-forearm-stretch",
+                  "sets": 1
+                }
+              ]
+            },
+            {
+              "label": "First Base Defense",
+              "exercises": [
+                {
+                  "exerciseSlug": "short-hop-scoops",
+                  "scoringOverride": {
+                    "targetAttempts": 15
+                  }
+                },
+                {
+                  "exerciseSlug": "footwork-around-the-bag",
+                  "sets": 2,
+                  "reps": 10
+                },
+                {
+                  "exerciseSlug": "glove-transfer-drill",
+                  "sets": 2,
+                  "reps": 15
+                }
+              ]
+            },
+            {
+              "label": "Throwing",
+              "exercises": [
+                {
+                  "exerciseSlug": "catch-play",
+                  "scoringOverride": {
+                    "targetAttempts": 25
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayKey": "thu",
+          "title": "Command Day",
+          "estimatedMinutes": 25,
+          "blocks": [
+            {
+              "label": "Arm Care Warm-Up",
+              "exercises": [
+                {
+                  "exerciseSlug": "band-shoulder-series",
+                  "sets": 2,
+                  "reps": 10
+                },
+                {
+                  "exerciseSlug": "sleeper-stretch",
+                  "sets": 1
+                }
+              ]
+            },
+            {
+              "label": "Pitching",
+              "exercises": [
+                {
+                  "exerciseSlug": "balance-point-drill",
+                  "sets": 2,
+                  "reps": 8
+                },
+                {
+                  "exerciseSlug": "target-throws",
+                  "scoringOverride": {
+                    "targetAttempts": 20
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Finish",
+              "exercises": [
+                {
+                  "exerciseSlug": "long-toss",
+                  "scoringOverride": {
+                    "targetValue": 100
+                  }
+                },
+                {
+                  "exerciseSlug": "mechanics-self-check",
+                  "sets": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayKey": "fri",
+          "title": "Athletic Movement + Catch",
+          "estimatedMinutes": 20,
+          "blocks": [
+            {
+              "label": "Warm-Up",
+              "exercises": [
+                {
+                  "exerciseSlug": "worlds-greatest-stretch",
+                  "sets": 1,
+                  "reps": 5
+                },
+                {
+                  "exerciseSlug": "thoracic-spine-rotations",
+                  "sets": 1,
+                  "reps": 10
+                }
+              ]
+            },
+            {
+              "label": "Movement",
+              "exercises": [
+                {
+                  "exerciseSlug": "single-leg-balance-hold",
+                  "scoringOverride": {
+                    "targetValue": 25
+                  }
+                },
+                {
+                  "exerciseSlug": "balance-beam-walk",
+                  "sets": 2,
+                  "reps": 2
+                },
+                {
+                  "exerciseSlug": "med-ball-rotational-toss",
+                  "sets": 2,
+                  "reps": 10
+                }
+              ]
+            },
+            {
+              "label": "Catch & Weekly Check",
+              "exercises": [
+                {
+                  "exerciseSlug": "catch-play",
+                  "scoringOverride": {
+                    "targetAttempts": 20
+                  }
+                },
+                {
+                  "exerciseSlug": "mobility-screen",
+                  "sets": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "week": 3,
+      "days": [
+        {
+          "dayKey": "mon",
+          "title": "Pitching Mechanics + Mobility",
+          "estimatedMinutes": 25,
+          "blocks": [
+            {
+              "label": "Warm-Up & Mobility",
+              "exercises": [
+                {
+                  "exerciseSlug": "band-shoulder-series",
+                  "sets": 2,
+                  "reps": 10
+                },
+                {
+                  "exerciseSlug": "arm-circles-warmup",
+                  "sets": 2,
+                  "reps": 15
+                },
+                {
+                  "exerciseSlug": "hip-mobility-flow",
+                  "sets": 1
+                }
+              ]
+            },
+            {
+              "label": "Mechanics",
+              "exercises": [
+                {
+                  "exerciseSlug": "wall-scoops",
+                  "sets": 3,
+                  "reps": 8
+                },
+                {
+                  "exerciseSlug": "towel-drill",
+                  "sets": 2,
+                  "reps": 10
+                },
+                {
+                  "exerciseSlug": "balance-point-drill",
+                  "sets": 2,
+                  "reps": 8
+                }
+              ]
+            },
+            {
+              "label": "Throwing",
+              "exercises": [
+                {
+                  "exerciseSlug": "throwing-drills-flat-ground",
+                  "sets": 1,
+                  "reps": 20
+                },
+                {
+                  "exerciseSlug": "mechanics-self-check",
+                  "sets": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayKey": "tue",
+          "title": "Strength + Athleticism",
+          "estimatedMinutes": 30,
+          "blocks": [
+            {
+              "label": "Warm-Up",
+              "exercises": [
+                {
+                  "exerciseSlug": "jump-rope",
+                  "sets": 1,
+                  "reps": 100
+                },
+                {
+                  "exerciseSlug": "worlds-greatest-stretch",
+                  "sets": 1,
+                  "reps": 5
+                }
+              ]
+            },
+            {
+              "label": "Strength",
+              "exercises": [
+                {
+                  "exerciseSlug": "goblet-squats",
+                  "sets": 3,
+                  "reps": 10
+                },
+                {
+                  "exerciseSlug": "push-up-ladder",
+                  "sets": 3,
+                  "reps": 8
+                },
+                {
+                  "exerciseSlug": "plank-series",
+                  "scoringOverride": {
+                    "targetValue": 40
+                  }
+                },
+                {
+                  "exerciseSlug": "slam-ball-throws",
+                  "sets": 3,
+                  "reps": 10
+                }
+              ]
+            },
+            {
+              "label": "Power & Speed",
+              "exercises": [
+                {
+                  "exerciseSlug": "agility-ladder-drills",
+                  "sets": 1,
+                  "reps": 4
+                },
+                {
+                  "exerciseSlug": "lateral-bounds",
+                  "sets": 2,
+                  "reps": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayKey": "wed",
+          "title": "First Base Defense + Catch",
+          "estimatedMinutes": 25,
+          "blocks": [
+            {
+              "label": "Warm-Up",
+              "exercises": [
+                {
+                  "exerciseSlug": "arm-circles-warmup",
+                  "sets": 2,
+                  "reps": 15
+                },
+                {
+                  "exerciseSlug": "wrist-forearm-stretch",
+                  "sets": 1
+                }
+              ]
+            },
+            {
+              "label": "First Base Defense",
+              "exercises": [
+                {
+                  "exerciseSlug": "short-hop-scoops",
+                  "scoringOverride": {
+                    "targetAttempts": 20
+                  }
+                },
+                {
+                  "exerciseSlug": "footwork-around-the-bag",
+                  "sets": 2,
+                  "reps": 10
+                },
+                {
+                  "exerciseSlug": "tennis-ball-reaction-catches",
+                  "scoringOverride": {
+                    "targetAttempts": 20
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Throwing",
+              "exercises": [
+                {
+                  "exerciseSlug": "catch-play",
+                  "scoringOverride": {
+                    "targetAttempts": 30
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayKey": "thu",
+          "title": "Bullpen Day",
+          "estimatedMinutes": 25,
+          "blocks": [
+            {
+              "label": "Arm Care Warm-Up",
+              "exercises": [
+                {
+                  "exerciseSlug": "band-shoulder-series",
+                  "sets": 2,
+                  "reps": 10
+                },
+                {
+                  "exerciseSlug": "sleeper-stretch",
+                  "sets": 1
+                }
+              ]
+            },
+            {
+              "label": "Pitching",
+              "exercises": [
+                {
+                  "exerciseSlug": "bullpen-session",
+                  "scoringOverride": {
+                    "targetAttempts": 20
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Finish",
+              "exercises": [
+                {
+                  "exerciseSlug": "mechanics-self-check",
+                  "sets": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayKey": "fri",
+          "title": "Athletic Movement + Catch",
+          "estimatedMinutes": 20,
+          "blocks": [
+            {
+              "label": "Warm-Up",
+              "exercises": [
+                {
+                  "exerciseSlug": "worlds-greatest-stretch",
+                  "sets": 1,
+                  "reps": 5
+                },
+                {
+                  "exerciseSlug": "thoracic-spine-rotations",
+                  "sets": 1,
+                  "reps": 10
+                }
+              ]
+            },
+            {
+              "label": "Movement",
+              "exercises": [
+                {
+                  "exerciseSlug": "single-leg-balance-hold",
+                  "scoringOverride": {
+                    "targetValue": 30
+                  }
+                },
+                {
+                  "exerciseSlug": "balance-beam-walk",
+                  "sets": 2,
+                  "reps": 2
+                },
+                {
+                  "exerciseSlug": "med-ball-rotational-toss",
+                  "sets": 2,
+                  "reps": 10
+                }
+              ]
+            },
+            {
+              "label": "Catch & Weekly Check",
+              "exercises": [
+                {
+                  "exerciseSlug": "catch-play",
+                  "scoringOverride": {
+                    "targetAttempts": 25
+                  }
+                },
+                {
+                  "exerciseSlug": "mobility-screen",
+                  "sets": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "week": 4,
+      "days": [
+        {
+          "dayKey": "mon",
+          "title": "Pitching Mechanics + Mobility",
+          "estimatedMinutes": 25,
+          "blocks": [
+            {
+              "label": "Warm-Up & Mobility",
+              "exercises": [
+                {
+                  "exerciseSlug": "band-shoulder-series",
+                  "sets": 2,
+                  "reps": 10
+                },
+                {
+                  "exerciseSlug": "arm-circles-warmup",
+                  "sets": 2,
+                  "reps": 15
+                },
+                {
+                  "exerciseSlug": "hip-mobility-flow",
+                  "sets": 1
+                }
+              ]
+            },
+            {
+              "label": "Mechanics",
+              "exercises": [
+                {
+                  "exerciseSlug": "wall-scoops",
+                  "sets": 3,
+                  "reps": 8
+                },
+                {
+                  "exerciseSlug": "towel-drill",
+                  "sets": 2,
+                  "reps": 10
+                },
+                {
+                  "exerciseSlug": "rocker-drill",
+                  "sets": 2,
+                  "reps": 8
+                }
+              ]
+            },
+            {
+              "label": "Throwing",
+              "exercises": [
+                {
+                  "exerciseSlug": "throwing-drills-flat-ground",
+                  "sets": 1,
+                  "reps": 25
+                },
+                {
+                  "exerciseSlug": "mechanics-self-check",
+                  "sets": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayKey": "tue",
+          "title": "Strength + Athleticism",
+          "estimatedMinutes": 30,
+          "blocks": [
+            {
+              "label": "Warm-Up",
+              "exercises": [
+                {
+                  "exerciseSlug": "jump-rope",
+                  "sets": 1,
+                  "reps": 100
+                },
+                {
+                  "exerciseSlug": "worlds-greatest-stretch",
+                  "sets": 1,
+                  "reps": 5
+                }
+              ]
+            },
+            {
+              "label": "Strength",
+              "exercises": [
+                {
+                  "exerciseSlug": "goblet-squats",
+                  "sets": 3,
+                  "reps": 10
+                },
+                {
+                  "exerciseSlug": "push-up-ladder",
+                  "sets": 3,
+                  "reps": 8
+                },
+                {
+                  "exerciseSlug": "plank-series",
+                  "scoringOverride": {
+                    "targetValue": 45
+                  }
+                },
+                {
+                  "exerciseSlug": "slam-ball-throws",
+                  "sets": 3,
+                  "reps": 10
+                }
+              ]
+            },
+            {
+              "label": "Power & Speed",
+              "exercises": [
+                {
+                  "exerciseSlug": "sixty-yard-dash",
+                  "scoringOverride": {
+                    "targetValue": 9
+                  }
+                },
+                {
+                  "exerciseSlug": "broad-jumps",
+                  "sets": 1,
+                  "reps": 5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayKey": "wed",
+          "title": "First Base Defense + Catch",
+          "estimatedMinutes": 25,
+          "blocks": [
+            {
+              "label": "Warm-Up",
+              "exercises": [
+                {
+                  "exerciseSlug": "arm-circles-warmup",
+                  "sets": 2,
+                  "reps": 15
+                },
+                {
+                  "exerciseSlug": "wrist-forearm-stretch",
+                  "sets": 1
+                }
+              ]
+            },
+            {
+              "label": "First Base Defense",
+              "exercises": [
+                {
+                  "exerciseSlug": "short-hop-scoops",
+                  "scoringOverride": {
+                    "targetAttempts": 20
+                  }
+                },
+                {
+                  "exerciseSlug": "footwork-around-the-bag",
+                  "sets": 2,
+                  "reps": 10
+                },
+                {
+                  "exerciseSlug": "tennis-ball-reaction-catches",
+                  "scoringOverride": {
+                    "targetAttempts": 20
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Throwing",
+              "exercises": [
+                {
+                  "exerciseSlug": "catch-play",
+                  "scoringOverride": {
+                    "targetAttempts": 30
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayKey": "thu",
+          "title": "Bullpen Day",
+          "estimatedMinutes": 25,
+          "blocks": [
+            {
+              "label": "Arm Care Warm-Up",
+              "exercises": [
+                {
+                  "exerciseSlug": "band-shoulder-series",
+                  "sets": 2,
+                  "reps": 10
+                },
+                {
+                  "exerciseSlug": "sleeper-stretch",
+                  "sets": 1
+                }
+              ]
+            },
+            {
+              "label": "Pitching",
+              "exercises": [
+                {
+                  "exerciseSlug": "bullpen-session",
+                  "scoringOverride": {
+                    "targetAttempts": 25
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Finish",
+              "exercises": [
+                {
+                  "exerciseSlug": "long-toss",
+                  "scoringOverride": {
+                    "targetValue": 120
+                  }
+                },
+                {
+                  "exerciseSlug": "mechanics-self-check",
+                  "sets": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayKey": "fri",
+          "title": "Athletic Movement + Catch",
+          "estimatedMinutes": 20,
+          "blocks": [
+            {
+              "label": "Warm-Up",
+              "exercises": [
+                {
+                  "exerciseSlug": "worlds-greatest-stretch",
+                  "sets": 1,
+                  "reps": 5
+                },
+                {
+                  "exerciseSlug": "thoracic-spine-rotations",
+                  "sets": 1,
+                  "reps": 10
+                }
+              ]
+            },
+            {
+              "label": "Movement",
+              "exercises": [
+                {
+                  "exerciseSlug": "single-leg-balance-hold",
+                  "scoringOverride": {
+                    "targetValue": 30
+                  }
+                },
+                {
+                  "exerciseSlug": "balance-beam-walk",
+                  "sets": 2,
+                  "reps": 2
+                },
+                {
+                  "exerciseSlug": "med-ball-rotational-toss",
+                  "sets": 2,
+                  "reps": 10
+                }
+              ]
+            },
+            {
+              "label": "Catch & Weekly Check",
+              "exercises": [
+                {
+                  "exerciseSlug": "catch-play",
+                  "scoringOverride": {
+                    "targetAttempts": 25
+                  }
+                },
+                {
+                  "exerciseSlug": "mobility-screen",
+                  "sets": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "week": 5,
+      "days": [
+        {
+          "dayKey": "mon",
+          "title": "Pitching Mechanics + Mobility",
+          "estimatedMinutes": 25,
+          "blocks": [
+            {
+              "label": "Warm-Up & Mobility",
+              "exercises": [
+                {
+                  "exerciseSlug": "band-shoulder-series",
+                  "sets": 2,
+                  "reps": 10
+                },
+                {
+                  "exerciseSlug": "arm-circles-warmup",
+                  "sets": 2,
+                  "reps": 15
+                },
+                {
+                  "exerciseSlug": "hip-mobility-flow",
+                  "sets": 1
+                }
+              ]
+            },
+            {
+              "label": "Mechanics",
+              "exercises": [
+                {
+                  "exerciseSlug": "wall-scoops",
+                  "sets": 3,
+                  "reps": 8
+                },
+                {
+                  "exerciseSlug": "towel-drill",
+                  "sets": 2,
+                  "reps": 10
+                },
+                {
+                  "exerciseSlug": "rocker-drill",
+                  "sets": 2,
+                  "reps": 8
+                }
+              ]
+            },
+            {
+              "label": "Throwing",
+              "exercises": [
+                {
+                  "exerciseSlug": "throwing-drills-flat-ground",
+                  "sets": 1,
+                  "reps": 25
+                },
+                {
+                  "exerciseSlug": "mechanics-self-check",
+                  "sets": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayKey": "tue",
+          "title": "Strength + Athleticism",
+          "estimatedMinutes": 30,
+          "blocks": [
+            {
+              "label": "Warm-Up",
+              "exercises": [
+                {
+                  "exerciseSlug": "jump-rope",
+                  "sets": 1,
+                  "reps": 100
+                },
+                {
+                  "exerciseSlug": "worlds-greatest-stretch",
+                  "sets": 1,
+                  "reps": 5
+                }
+              ]
+            },
+            {
+              "label": "Strength",
+              "exercises": [
+                {
+                  "exerciseSlug": "goblet-squats",
+                  "sets": 3,
+                  "reps": 12
+                },
+                {
+                  "exerciseSlug": "push-up-ladder",
+                  "sets": 3,
+                  "reps": 10
+                },
+                {
+                  "exerciseSlug": "plank-series",
+                  "scoringOverride": {
+                    "targetValue": 50
+                  }
+                },
+                {
+                  "exerciseSlug": "slam-ball-throws",
+                  "sets": 3,
+                  "reps": 10
+                }
+              ]
+            },
+            {
+              "label": "Power & Speed",
+              "exercises": [
+                {
+                  "exerciseSlug": "agility-ladder-drills",
+                  "sets": 1,
+                  "reps": 4
+                },
+                {
+                  "exerciseSlug": "lateral-bounds",
+                  "sets": 2,
+                  "reps": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayKey": "wed",
+          "title": "First Base Defense + Catch",
+          "estimatedMinutes": 25,
+          "blocks": [
+            {
+              "label": "Warm-Up",
+              "exercises": [
+                {
+                  "exerciseSlug": "arm-circles-warmup",
+                  "sets": 2,
+                  "reps": 15
+                },
+                {
+                  "exerciseSlug": "wrist-forearm-stretch",
+                  "sets": 1
+                }
+              ]
+            },
+            {
+              "label": "First Base Defense",
+              "exercises": [
+                {
+                  "exerciseSlug": "short-hop-scoops",
+                  "scoringOverride": {
+                    "targetAttempts": 25
+                  }
+                },
+                {
+                  "exerciseSlug": "footwork-around-the-bag",
+                  "sets": 2,
+                  "reps": 10
+                },
+                {
+                  "exerciseSlug": "fungo-grounders",
+                  "scoringOverride": {
+                    "targetAttempts": 15
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Throwing",
+              "exercises": [
+                {
+                  "exerciseSlug": "catch-play",
+                  "scoringOverride": {
+                    "targetAttempts": 35
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayKey": "thu",
+          "title": "Bullpen Day",
+          "estimatedMinutes": 25,
+          "blocks": [
+            {
+              "label": "Arm Care Warm-Up",
+              "exercises": [
+                {
+                  "exerciseSlug": "band-shoulder-series",
+                  "sets": 2,
+                  "reps": 10
+                },
+                {
+                  "exerciseSlug": "sleeper-stretch",
+                  "sets": 1
+                }
+              ]
+            },
+            {
+              "label": "Pitching",
+              "exercises": [
+                {
+                  "exerciseSlug": "bullpen-session",
+                  "scoringOverride": {
+                    "targetAttempts": 25
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Finish",
+              "exercises": [
+                {
+                  "exerciseSlug": "mechanics-self-check",
+                  "sets": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayKey": "fri",
+          "title": "Athletic Movement + Catch",
+          "estimatedMinutes": 20,
+          "blocks": [
+            {
+              "label": "Warm-Up",
+              "exercises": [
+                {
+                  "exerciseSlug": "worlds-greatest-stretch",
+                  "sets": 1,
+                  "reps": 5
+                },
+                {
+                  "exerciseSlug": "thoracic-spine-rotations",
+                  "sets": 1,
+                  "reps": 10
+                }
+              ]
+            },
+            {
+              "label": "Movement",
+              "exercises": [
+                {
+                  "exerciseSlug": "single-leg-balance-hold",
+                  "scoringOverride": {
+                    "targetValue": 40
+                  }
+                },
+                {
+                  "exerciseSlug": "balance-beam-walk",
+                  "sets": 2,
+                  "reps": 2
+                },
+                {
+                  "exerciseSlug": "med-ball-rotational-toss",
+                  "sets": 2,
+                  "reps": 10
+                }
+              ]
+            },
+            {
+              "label": "Catch & Weekly Check",
+              "exercises": [
+                {
+                  "exerciseSlug": "catch-play",
+                  "scoringOverride": {
+                    "targetAttempts": 30
+                  }
+                },
+                {
+                  "exerciseSlug": "mobility-screen",
+                  "sets": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "week": 6,
+      "days": [
+        {
+          "dayKey": "mon",
+          "title": "Pitching Mechanics + Mobility",
+          "estimatedMinutes": 25,
+          "blocks": [
+            {
+              "label": "Warm-Up & Mobility",
+              "exercises": [
+                {
+                  "exerciseSlug": "band-shoulder-series",
+                  "sets": 2,
+                  "reps": 10
+                },
+                {
+                  "exerciseSlug": "arm-circles-warmup",
+                  "sets": 2,
+                  "reps": 15
+                },
+                {
+                  "exerciseSlug": "hip-mobility-flow",
+                  "sets": 1
+                }
+              ]
+            },
+            {
+              "label": "Mechanics",
+              "exercises": [
+                {
+                  "exerciseSlug": "wall-scoops",
+                  "sets": 3,
+                  "reps": 8
+                },
+                {
+                  "exerciseSlug": "towel-drill",
+                  "sets": 2,
+                  "reps": 10
+                },
+                {
+                  "exerciseSlug": "rocker-drill",
+                  "sets": 2,
+                  "reps": 8
+                }
+              ]
+            },
+            {
+              "label": "Throwing",
+              "exercises": [
+                {
+                  "exerciseSlug": "throwing-drills-flat-ground",
+                  "sets": 1,
+                  "reps": 30
+                },
+                {
+                  "exerciseSlug": "mechanics-self-check",
+                  "sets": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayKey": "tue",
+          "title": "Strength + Athleticism",
+          "estimatedMinutes": 30,
+          "blocks": [
+            {
+              "label": "Warm-Up",
+              "exercises": [
+                {
+                  "exerciseSlug": "jump-rope",
+                  "sets": 1,
+                  "reps": 100
+                },
+                {
+                  "exerciseSlug": "worlds-greatest-stretch",
+                  "sets": 1,
+                  "reps": 5
+                }
+              ]
+            },
+            {
+              "label": "Strength",
+              "exercises": [
+                {
+                  "exerciseSlug": "goblet-squats",
+                  "sets": 3,
+                  "reps": 12
+                },
+                {
+                  "exerciseSlug": "push-up-ladder",
+                  "sets": 3,
+                  "reps": 10
+                },
+                {
+                  "exerciseSlug": "plank-series",
+                  "scoringOverride": {
+                    "targetValue": 60
+                  }
+                },
+                {
+                  "exerciseSlug": "slam-ball-throws",
+                  "sets": 3,
+                  "reps": 10
+                }
+              ]
+            },
+            {
+              "label": "Power & Speed",
+              "exercises": [
+                {
+                  "exerciseSlug": "sixty-yard-dash",
+                  "scoringOverride": {
+                    "targetValue": 8.8
+                  }
+                },
+                {
+                  "exerciseSlug": "broad-jumps",
+                  "sets": 1,
+                  "reps": 5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayKey": "wed",
+          "title": "First Base Defense + Catch",
+          "estimatedMinutes": 25,
+          "blocks": [
+            {
+              "label": "Warm-Up",
+              "exercises": [
+                {
+                  "exerciseSlug": "arm-circles-warmup",
+                  "sets": 2,
+                  "reps": 15
+                },
+                {
+                  "exerciseSlug": "wrist-forearm-stretch",
+                  "sets": 1
+                }
+              ]
+            },
+            {
+              "label": "First Base Defense",
+              "exercises": [
+                {
+                  "exerciseSlug": "short-hop-scoops",
+                  "scoringOverride": {
+                    "targetAttempts": 25
+                  }
+                },
+                {
+                  "exerciseSlug": "footwork-around-the-bag",
+                  "sets": 2,
+                  "reps": 10
+                },
+                {
+                  "exerciseSlug": "fungo-grounders",
+                  "scoringOverride": {
+                    "targetAttempts": 15
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Throwing",
+              "exercises": [
+                {
+                  "exerciseSlug": "catch-play",
+                  "scoringOverride": {
+                    "targetAttempts": 40
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayKey": "thu",
+          "title": "Bullpen Day",
+          "estimatedMinutes": 25,
+          "blocks": [
+            {
+              "label": "Arm Care Warm-Up",
+              "exercises": [
+                {
+                  "exerciseSlug": "band-shoulder-series",
+                  "sets": 2,
+                  "reps": 10
+                },
+                {
+                  "exerciseSlug": "sleeper-stretch",
+                  "sets": 1
+                }
+              ]
+            },
+            {
+              "label": "Pitching",
+              "exercises": [
+                {
+                  "exerciseSlug": "bullpen-session",
+                  "scoringOverride": {
+                    "targetAttempts": 30
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Finish",
+              "exercises": [
+                {
+                  "exerciseSlug": "long-toss",
+                  "scoringOverride": {
+                    "targetValue": 150
+                  }
+                },
+                {
+                  "exerciseSlug": "mechanics-self-check",
+                  "sets": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "dayKey": "fri",
+          "title": "Athletic Movement + Catch",
+          "estimatedMinutes": 20,
+          "blocks": [
+            {
+              "label": "Warm-Up",
+              "exercises": [
+                {
+                  "exerciseSlug": "worlds-greatest-stretch",
+                  "sets": 1,
+                  "reps": 5
+                },
+                {
+                  "exerciseSlug": "thoracic-spine-rotations",
+                  "sets": 1,
+                  "reps": 10
+                }
+              ]
+            },
+            {
+              "label": "Movement",
+              "exercises": [
+                {
+                  "exerciseSlug": "single-leg-balance-hold",
+                  "scoringOverride": {
+                    "targetValue": 45
+                  }
+                },
+                {
+                  "exerciseSlug": "balance-beam-walk",
+                  "sets": 2,
+                  "reps": 2
+                },
+                {
+                  "exerciseSlug": "med-ball-rotational-toss",
+                  "sets": 2,
+                  "reps": 10
+                }
+              ]
+            },
+            {
+              "label": "Catch & Weekly Check",
+              "exercises": [
+                {
+                  "exerciseSlug": "catch-play",
+                  "scoringOverride": {
+                    "targetAttempts": 30
+                  }
+                },
+                {
+                  "exerciseSlug": "mobility-screen",
+                  "sets": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checkIns": [
+    {
+      "key": "arm_soreness",
+      "label": "Any arm soreness today?",
+      "scoringType": "scale",
+      "scoringConfig": {
+        "min": 0,
+        "max": 5,
+        "labels": [
+          "None",
+          "A little tight",
+          "Mild",
+          "Achy",
+          "Sore",
+          "Painful"
+        ]
+      },
+      "frequency": "on_pitching_days",
+      "gate": {
+        "failWhen": {
+          "op": ">=",
+          "value": 4
+        },
+        "onFail": "skip_workout"
+      }
+    },
+    {
+      "key": "pitching_rest_confirm",
+      "label": "You haven't pitched in the last {days_since_last_pitched} days, right?",
+      "scoringType": "boolean",
+      "scoringConfig": {
+        "passLabel": "Right",
+        "failLabel": "Actually, I did"
+      },
+      "frequency": "on_pitching_days",
+      "autoComputed": "days_since_last_pitched",
+      "gate": {
+        "failWhen": {
+          "equals": false
+        },
+        "onFail": "skip_workout"
+      }
+    }
+  ],
+  "scoringNotes": "Velocity and strike percentage are tracked via manual metric entry after bullpen sessions (weeks 3+) and the 60-yard dash after timed test days (weeks 2/4/6). Bullpen strike targets: aim for 14/20 (wk3), 15/25 (wk4), 18/25 (wk5), 20/30 (wk6). Everything else is scored by its exercise type."
+}

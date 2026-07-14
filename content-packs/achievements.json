@@ -1,0 +1,18 @@
+{
+  "achievements": [
+    { "id": "first-workout", "name": "Rookie", "description": "Complete your first workout", "iconKey": "star", "criteria": { "type": "total_completed", "op": ">=", "value": 1 } },
+    { "id": "streak-3", "name": "Getting Warmed Up", "description": "3-day streak", "iconKey": "flame", "criteria": { "type": "streak", "op": ">=", "value": 3 } },
+    { "id": "streak-7", "name": "On Fire", "description": "7-day streak", "iconKey": "flame", "criteria": { "type": "streak", "op": ">=", "value": 7 } },
+    { "id": "streak-30", "name": "Unstoppable", "description": "30-day streak", "iconKey": "flame", "criteria": { "type": "streak", "op": ">=", "value": 30 } },
+    { "id": "workouts-25", "name": "Grinder", "description": "Complete 25 workouts", "iconKey": "dumbbell", "criteria": { "type": "total_completed", "op": ">=", "value": 25 } },
+    { "id": "workouts-100", "name": "Century Club", "description": "Complete 100 workouts", "iconKey": "dumbbell", "criteria": { "type": "total_completed", "op": ">=", "value": 100 } },
+    { "id": "first-pr", "name": "New Record", "description": "Set your first personal record", "iconKey": "trophy", "criteria": { "type": "pr_count", "op": ">=", "value": 1 } },
+    { "id": "prs-5", "name": "Record Breaker", "description": "Set 5 personal records", "iconKey": "trophy", "criteria": { "type": "pr_count", "op": ">=", "value": 5 } },
+    { "id": "level-3", "name": "Rising Star", "description": "Reach level 3", "iconKey": "medal", "criteria": { "type": "level", "op": ">=", "value": 3 } },
+    { "id": "level-5", "name": "All-Star", "description": "Reach level 5", "iconKey": "medal", "criteria": { "type": "level", "op": ">=", "value": 5 } },
+    { "id": "program-complete", "name": "Finisher", "description": "Complete every workout in an assigned program", "iconKey": "checkered-flag", "criteria": { "type": "program_completed" } },
+    { "id": "well-rounded", "name": "Well-Rounded", "description": "Log a result for every scoring type at least once (measurement, reps, count, boolean, scale)", "iconKey": "compass", "criteria": { "type": "scoring_type_variety", "value": ["measurement", "reps", "count", "boolean", "scale"] } },
+    { "id": "bounce-back", "name": "Bounce Back", "description": "Complete a workout the day after a missed one", "iconKey": "shield", "criteria": { "type": "completed_after_missed" } },
+    { "id": "checkin-streak-7", "name": "Body Aware", "description": "Answer a check-in 7 times in a row when one was due", "iconKey": "heart", "criteria": { "type": "checkin_streak", "op": ">=", "value": 7 } }
+  ]
+}

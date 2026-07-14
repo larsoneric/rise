@@ -1,0 +1,15 @@
+services:
+  rise:
+    build: .
+    container_name: rise
+    ports:
+      - "3000:3000"
+    environment:
+      - TZ=America/Chicago
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-password} # set empty to disable the gate entirely
+      - CONTENT_PACKS_PATH=/content-packs
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+    volumes:
+      - ./data:/data
+      - ./content-packs:/content-packs:ro # own git repo in production; local dir for dev
+    restart: unless-stopped

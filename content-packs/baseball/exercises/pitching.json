@@ -1,0 +1,113 @@
+[
+  {
+    "slug": "wall-scoops",
+    "sport": "baseball",
+    "name": "Wall Scoops",
+    "description": "Rotational core/arm-path drill against a wall to reinforce pitching sequencing.",
+    "instructions": "Stand about 2 feet from a wall, glove-side shoulder facing it. From your balance position, perform a slow scooping arm-path motion — down, back, and up — brushing close to the wall without touching it. The wall forces you to stay closed and on-line. 8 slow, perfect reps per set.",
+    "scoringType": "reps",
+    "scoringConfig": { "unit": "reps", "targetValue": 8 },
+    "xpValue": 10,
+    "metricKeys": ["pitch_velocity"]
+  },
+  {
+    "slug": "towel-drill",
+    "sport": "baseball",
+    "name": "Towel Drill",
+    "description": "Full pitching delivery with a towel instead of a ball — grooves mechanics with zero arm stress.",
+    "instructions": "Grip a small towel where you'd grip the ball. Have a partner (or a chair) hold a glove target out front at your normal release distance plus one foot. Go through your full delivery and snap the towel down through the target. Focus on a strong finish over the front leg. 10 reps per set.",
+    "scoringType": "reps",
+    "scoringConfig": { "unit": "reps", "targetValue": 10 },
+    "xpValue": 10,
+    "metricKeys": ["pitch_velocity"]
+  },
+  {
+    "slug": "balance-point-drill",
+    "sport": "baseball",
+    "name": "Balance Point Drill",
+    "description": "Leg-lift balance holds that build a stable, repeatable start to the delivery.",
+    "instructions": "From the stretch, lift your knee to your balance point and freeze for a full 3 seconds — tall spine, eyes on target, no wobble. Then finish the delivery in slow motion. If you tip over, that rep doesn't count. 8 reps.",
+    "scoringType": "reps",
+    "scoringConfig": { "unit": "reps", "targetValue": 8 },
+    "xpValue": 10
+  },
+  {
+    "slug": "rocker-drill",
+    "sport": "baseball",
+    "name": "Rocker Drill",
+    "description": "Rhythm drill for the lower half — teaches weight shift and hip lead without the wind-up.",
+    "instructions": "Feet wider than shoulders, glove side pointed at the target. Rock your weight back over the rubber-side leg, then drive your hips toward the target and finish the throwing motion (no ball, or into a net from short distance). Feel the hips go first, arm come along late. 8 smooth reps.",
+    "scoringType": "reps",
+    "scoringConfig": { "unit": "reps", "targetValue": 8 },
+    "xpValue": 10
+  },
+  {
+    "slug": "mechanics-self-check",
+    "sport": "baseball",
+    "name": "Mechanics Self-Check",
+    "description": "Rate how your delivery felt today — builds the habit of noticing your own mechanics.",
+    "instructions": "Think about today's throwing: balance, direction to the plate, strong finish. Rate yourself honestly from 1 (rough) to 5 (dialed in). If you have someone film a few throws, watch them before rating.",
+    "scoringType": "scale",
+    "scoringConfig": { "min": 1, "max": 5, "labels": ["Rough", "Shaky", "OK", "Good", "Dialed in"] },
+    "xpValue": 5
+  },
+  {
+    "slug": "throwing-drills-flat-ground",
+    "sport": "baseball",
+    "name": "Flat-Ground Throwing",
+    "description": "Structured throwing on flat ground at game intent — mechanics work with a real ball, easier on the arm than the mound.",
+    "instructions": "After a full warm-up, throw to a partner or net at 45-50 feet working your full delivery from the stretch. Every throw has a target and a purpose — no lazy lobs, no max-effort showing off. Build to about 80% intensity. Count your throws and stop at the day's number even if you feel great.",
+    "scoringType": "reps",
+    "scoringConfig": { "unit": "reps", "targetValue": 20 },
+    "xpValue": 15,
+    "tags": ["pitching", "throwing"],
+    "metricKeys": ["pitch_velocity"]
+  },
+  {
+    "slug": "bullpen-session",
+    "sport": "baseball",
+    "name": "Bullpen Session",
+    "description": "Pitching off the mound to a catcher or target, tracking strikes — where command gets built.",
+    "instructions": "Full warm-up first, always. Pitch from the mound at your normal distance. Call every pitch's location before you throw it. Count strikes out of total pitches — a parent or teammate tracks it. Stay at game intent but under control; when the day's pitch count is done, you're done. Log your strike count, and enter velocity in Metrics if the radar gun is out.",
+    "scoringType": "count",
+    "scoringConfig": { "targetAttempts": 20, "label": "Strikes thrown" },
+    "xpValue": 20,
+    "tags": ["pitching", "throwing"],
+    "metricKeys": ["strike_percentage", "pitch_velocity"]
+  },
+  {
+    "slug": "target-throws",
+    "sport": "baseball",
+    "name": "Target Throws",
+    "description": "Low-volume command practice — hit a small target from pitching distance at controlled effort.",
+    "instructions": "Tape a paper plate to a fence or net at knee height, or use the strike-zone corner of a bounce-back net. From your pitching distance, throw at about 70% effort using your full delivery. A hit on the plate (or the zone you called) counts. Quality over speed — take a breath between throws.",
+    "scoringType": "count",
+    "scoringConfig": { "targetAttempts": 15, "label": "On-target throws" },
+    "xpValue": 10,
+    "tags": ["pitching", "throwing"],
+    "metricKeys": ["strike_percentage"]
+  },
+  {
+    "slug": "long-toss",
+    "sport": "baseball",
+    "name": "Long Toss",
+    "description": "Stretch out the arm with progressively longer throws — builds arm strength and freedom.",
+    "instructions": "Start at 30 feet and back up 10 feet every few throws as your arm loosens, putting a little arc on the ball. Go out to a distance that's a challenge but still lets you throw with good mechanics — don't chase distance with an all-arm heave. Log your longest comfortable throw in feet, then come back in with 5 hard flat throws at 60 feet.",
+    "scoringType": "measurement",
+    "scoringConfig": { "unit": "feet", "direction": "higher_is_better", "targetValue": 120 },
+    "xpValue": 15,
+    "tags": ["throwing"],
+    "metricKeys": ["pitch_velocity"]
+  },
+  {
+    "slug": "catch-play",
+    "sport": "baseball",
+    "name": "Catch Play",
+    "description": "Quality games of catch — clean catches and accurate throws, the foundation of everything.",
+    "instructions": "Play catch at 40-60 feet with a partner. Every throw aims at the chest; every catch is two hands when possible. Count your clean catches (no drops, no chasing). Talk, move your feet to the ball, and make it crisp — catch play is practice, not killing time.",
+    "scoringType": "count",
+    "scoringConfig": { "targetAttempts": 25, "label": "Clean catches" },
+    "xpValue": 10,
+    "tags": ["throwing"]
+  }
+]

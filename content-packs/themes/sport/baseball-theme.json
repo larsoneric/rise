@@ -1,0 +1,12 @@
+{
+  "id": "baseball-theme",
+  "displayName": "Baseball",
+  "terminology": {
+    "workout": "Training Session",
+    "exercise": "Drill",
+    "program": "Development Plan",
+    "coach": "Coach",
+    "athlete": "Player"
+  },
+  "iconSetKey": "baseball"
+}

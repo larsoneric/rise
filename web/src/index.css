@@ -1,0 +1,5 @@
+@import "tailwindcss";
+
+/* No custom theme CSS by design — color theming is Mantine-native: each theme's
+   baseColor is expanded into the Mantine palette in theme.ts via
+   @mantine/colors-generator (architecture.md resolved decision 2026-07-14). */

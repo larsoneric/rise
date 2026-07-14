@@ -1,0 +1,114 @@
+[
+  {
+    "slug": "sixty-yard-dash",
+    "sport": "baseball",
+    "name": "60-Yard Dash",
+    "description": "The standard baseball speed test — timed sprint over 60 yards.",
+    "instructions": "Full dynamic warm-up first. Mark 60 yards (180 feet) on flat ground. From a standing start, sprint all the way through the finish line — don't slow down early. Have someone time you with a phone stopwatch. Best of 2 attempts with full rest between. Log your best time, and add it in Metrics too.",
+    "scoringType": "measurement",
+    "scoringConfig": { "unit": "seconds", "direction": "lower_is_better" },
+    "xpValue": 15,
+    "metricKeys": ["sixty_yard_dash"]
+  },
+  {
+    "slug": "broad-jumps",
+    "name": "Standing Broad Jumps",
+    "description": "Max-effort horizontal jumps — pure lower-body power.",
+    "instructions": "Stand behind a line, feet shoulder-width. Swing your arms, load your hips, and jump as far forward as you can, sticking the landing in a solid athletic position (no stumbling forward). Measure your best of 5 jumps from the line to your heels.",
+    "scoringType": "measurement",
+    "scoringConfig": { "unit": "feet", "direction": "higher_is_better" },
+    "xpValue": 10
+  },
+  {
+    "slug": "lateral-bounds",
+    "name": "Lateral Bounds",
+    "description": "Side-to-side single-leg jumps — builds the lateral power infielders and pitchers live on.",
+    "instructions": "Stand on your right leg. Bound sideways to your left as far as you can control, landing on the left leg and holding for one second. Bound back. That's one rep each way. Stay low and quiet on the landings — no clanking down. 12 total bounds per set.",
+    "scoringType": "reps",
+    "scoringConfig": { "unit": "reps", "targetValue": 12 },
+    "xpValue": 10
+  },
+  {
+    "slug": "agility-ladder-drills",
+    "name": "Agility Ladder Drills",
+    "description": "Fast-feet ladder patterns for coordination and quickness.",
+    "instructions": "Set up the ladder (or chalk 10 squares on the driveway). One round = down and back of each: two-feet-in-each-square, lateral shuffle, in-in-out-out. Stay on the balls of your feet, arms pumping, eyes up by the last round. 4 rounds.",
+    "scoringType": "reps",
+    "scoringConfig": { "unit": "reps", "targetValue": 4 },
+    "xpValue": 10
+  },
+  {
+    "slug": "jump-rope",
+    "name": "Jump Rope",
+    "description": "Rhythm, footwork, and conditioning in one — the classic warm-up.",
+    "instructions": "100 total jumps at a steady rhythm. Any style counts — two feet, alternating, or boxer step. If you trip, just keep counting from where you were. Light and quick on the balls of your feet.",
+    "scoringType": "reps",
+    "scoringConfig": { "unit": "reps", "targetValue": 100 },
+    "xpValue": 5
+  },
+  {
+    "slug": "med-ball-rotational-toss",
+    "sport": "baseball",
+    "name": "Med Ball Rotational Toss",
+    "description": "Explosive rotational throws — trains the hip-to-shoulder power transfer behind pitch velocity.",
+    "instructions": "Stand sideways to a wall about 4 feet away holding a light med ball (4-6 lb) at your belt. Load your back hip, then fire your hips and throw the ball sideways into the wall like a swing/pitch — hips lead, arms follow. Catch and repeat. 10 throws per side.",
+    "scoringType": "reps",
+    "scoringConfig": { "unit": "reps", "targetValue": 10 },
+    "xpValue": 10,
+    "metricKeys": ["pitch_velocity"]
+  },
+  {
+    "slug": "slam-ball-throws",
+    "name": "Slam Ball Throws",
+    "description": "Overhead slams with a soft-shell ball — total-body power and a great energy outlet.",
+    "instructions": "Hold the slam ball overhead, fully extended on your toes, then slam it into the ground as hard as you can, hinging at the hips. Catch it off the bounce (or pick it up) and go again. 10 max-effort slams per set — every one violent, every one with good posture.",
+    "scoringType": "reps",
+    "scoringConfig": { "unit": "reps", "targetValue": 10 },
+    "xpValue": 10
+  },
+  {
+    "slug": "goblet-squats",
+    "name": "Goblet Squats",
+    "description": "Squats holding a weight at your chest — legs and core, taught safely.",
+    "instructions": "Hold a dumbbell or heavy ball vertically against your chest with both hands. Feet shoulder-width, toes slightly out. Squat until your elbows touch the inside of your knees, keeping your chest tall and heels down, then stand tall. Slow down, strong up.",
+    "scoringType": "reps",
+    "scoringConfig": { "unit": "reps", "targetValue": 8 },
+    "xpValue": 10
+  },
+  {
+    "slug": "push-up-ladder",
+    "name": "Push-Up Ladder",
+    "description": "Strict push-ups — upper-body strength that transfers to throwing.",
+    "instructions": "Hands under shoulders, body in one straight line from head to heels. Chest to fist-height from the floor, then press all the way up. Knees-down is fine when your form breaks — a clean knee push-up beats a saggy regular one. Hit the day's rep number per set.",
+    "scoringType": "reps",
+    "scoringConfig": { "unit": "reps", "targetValue": 8 },
+    "xpValue": 10
+  },
+  {
+    "slug": "plank-series",
+    "name": "Plank Hold",
+    "description": "Front plank for time — the core stability every throw and swing is built on.",
+    "instructions": "Forearms down, elbows under shoulders, body in one straight line — squeeze your glutes and don't let your hips sag or pike. Breathe normally. Time the hold; it ends when your form breaks, not when you collapse. Log your best hold in seconds.",
+    "scoringType": "measurement",
+    "scoringConfig": { "unit": "seconds", "direction": "higher_is_better", "targetValue": 60 },
+    "xpValue": 10
+  },
+  {
+    "slug": "single-leg-balance-hold",
+    "name": "Single-Leg Balance Hold",
+    "description": "Timed balance on one leg — the stability behind a repeatable delivery.",
+    "instructions": "Stand on one leg, other knee up at your balance-point height, hands where they'd be in your delivery. Hold as long as you can without the raised foot touching down — eyes on a target, then try it with eyes closed for a challenge. Log your best hold in seconds (worst leg counts).",
+    "scoringType": "measurement",
+    "scoringConfig": { "unit": "seconds", "direction": "higher_is_better", "targetValue": 30 },
+    "xpValue": 5
+  },
+  {
+    "slug": "balance-beam-walk",
+    "name": "Balance Beam Walk",
+    "description": "Heel-to-toe walks on a beam, curb, or tape line — balance and body control.",
+    "instructions": "Walk the length of the beam (or a 10-foot tape line) heel-to-toe, arms out, eyes forward — not at your feet. Walk forward, then backward; that's one pass. If you step off, start that pass over. 2 clean passes per set.",
+    "scoringType": "reps",
+    "scoringConfig": { "unit": "reps", "targetValue": 2 },
+    "xpValue": 5
+  }
+]

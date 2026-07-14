@@ -1,0 +1,82 @@
+[
+  {
+    "slug": "band-shoulder-series",
+    "sport": "baseball",
+    "name": "Band Shoulder Series",
+    "description": "Resistance-band circuit that warms up and strengthens the small muscles that protect a throwing shoulder.",
+    "instructions": "Loop a light band to a fence post or door anchor at elbow height. Do the full circuit with elbows tucked at your side: 10 external rotations each arm, 10 internal rotations each arm, then 10 band pull-aparts holding the band at shoulder height. Move slow and controlled — no snapping the band.",
+    "scoringType": "reps",
+    "scoringConfig": { "unit": "reps", "targetValue": 10 },
+    "xpValue": 10,
+    "tags": ["arm_care"]
+  },
+  {
+    "slug": "arm-circles-warmup",
+    "sport": "baseball",
+    "name": "Arm Circles Warm-Up",
+    "description": "Classic throwing warm-up to get blood flowing to the shoulders before any glove or ball work.",
+    "instructions": "Arms straight out to the sides. 15 small forward circles, 15 big forward circles, then repeat going backward. Keep your palms down and your trunk tall — no shrugging your shoulders up to your ears.",
+    "scoringType": "reps",
+    "scoringConfig": { "unit": "reps", "targetValue": 15 },
+    "xpValue": 5,
+    "tags": ["arm_care"]
+  },
+  {
+    "slug": "sleeper-stretch",
+    "sport": "baseball",
+    "name": "Sleeper Stretch",
+    "description": "Side-lying shoulder stretch that keeps a thrower's internal rotation healthy.",
+    "instructions": "Lie on your throwing-arm side, that shoulder stacked under you, elbow bent 90 degrees with fingers pointing at the ceiling. Use your other hand to gently press your forearm toward the floor until you feel a stretch in the back of the shoulder — never pain. Hold 30 seconds, rest, repeat once.",
+    "scoringType": "boolean",
+    "scoringConfig": { "passLabel": "Done — both holds", "failLabel": "Skipped it" },
+    "xpValue": 5,
+    "tags": ["arm_care"]
+  },
+  {
+    "slug": "wrist-forearm-stretch",
+    "sport": "baseball",
+    "name": "Wrist & Forearm Stretch",
+    "description": "Loosens the forearm muscles that take a beating from throwing and catching.",
+    "instructions": "Arm straight out, palm up — pull your fingers back gently with the other hand and hold 20 seconds. Flip palm down and pull the back of your hand toward you for 20 seconds. Do both arms.",
+    "scoringType": "boolean",
+    "scoringConfig": { "passLabel": "Done — both arms", "failLabel": "Skipped it" },
+    "xpValue": 5,
+    "tags": ["arm_care"]
+  },
+  {
+    "slug": "hip-mobility-flow",
+    "name": "Hip Mobility Flow",
+    "description": "A short flow that opens up the hips — where pitching velocity and fielding range actually come from.",
+    "instructions": "Move through the sequence slowly: 5 deep bodyweight squats with a 3-second hold at the bottom, 5 hip airplanes per leg (hold something for balance), then 30 seconds in a low lunge each side with the back knee down. Breathe — don't rush it.",
+    "scoringType": "boolean",
+    "scoringConfig": { "passLabel": "Finished the flow", "failLabel": "Skipped it" },
+    "xpValue": 5
+  },
+  {
+    "slug": "worlds-greatest-stretch",
+    "name": "World's Greatest Stretch",
+    "description": "A full-body stretch that hits hips, hamstrings, and upper back in one move.",
+    "instructions": "Step into a big lunge, right foot forward. Put both hands inside the front foot, drop the left elbow toward the floor, then rotate and reach the left hand to the sky, following it with your eyes. Step through and switch sides. That's one rep per side.",
+    "scoringType": "reps",
+    "scoringConfig": { "unit": "reps", "targetValue": 5 },
+    "xpValue": 5
+  },
+  {
+    "slug": "thoracic-spine-rotations",
+    "name": "T-Spine Rotations",
+    "description": "Upper-back rotation drill — a loose upper back protects the arm and adds power to every throw.",
+    "instructions": "On all fours, put one hand behind your head. Rotate that elbow down toward your opposite wrist, then open it up toward the ceiling as far as you can, eyes following the elbow. 10 slow reps per side.",
+    "scoringType": "reps",
+    "scoringConfig": { "unit": "reps", "targetValue": 10 },
+    "xpValue": 5
+  },
+  {
+    "slug": "mobility-screen",
+    "name": "Weekly Mobility Screen",
+    "description": "A once-a-week self-check that everything still moves the way it should.",
+    "instructions": "Run the checklist: deep squat with heels down (hold 5 seconds), touch your toes with soft knees, arms straight overhead against a wall without arching your back, and kneel and sit back on your heels. If anything feels stuck or pinchy, tell your coach or parent — that's the whole point of checking.",
+    "scoringType": "boolean",
+    "scoringConfig": { "passLabel": "All clear", "failLabel": "Something felt tight" },
+    "xpValue": 5
+  }
+]

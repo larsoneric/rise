@@ -1,0 +1,215 @@
+// Rise database schema — see architecture.md §3.
+// Sport, SportTheme, and ColorTheme are intentionally NOT tables: they're content-pack
+// JSON files seeded into /data — sportId fields below are plain string keys.
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Athlete {
+  id          String   @id @default(cuid())
+  name        String
+  birthYear   Int?
+  avatarColor String?
+  preferences String? // JSON blob: units, colorThemeId (per-athlete hue pick), notification prefs, etc.
+  createdAt   DateTime @default(now())
+
+  assignments         ProgramAssignment[]
+  results             WorkoutResult[]
+  metrics             MetricEntry[]
+  metricSubscriptions AthleteMetricSubscription[]
+  checkIns            CheckInResponse[]
+  achievements        AthleteAchievement[]
+  xpLedger            XpEvent[]
+}
+
+// ---- Programs: DB stores metadata + version pointer; content lives in JSON file ----
+model ProgramTemplate {
+  id          String   @id @default(cuid())
+  slug        String // stable identity across versions, e.g. "11u-pitcher-1b"
+  version     Int
+  sportId     String // references content-packs/<sportId>/sport.json
+  filePath    String // /data/programs/<slug>/v<version>.json
+  contentHash String // detects drift/tampering, dedupes re-imports
+  name        String
+  importedAt  DateTime @default(now())
+
+  assignments ProgramAssignment[]
+
+  @@unique([slug, version])
+}
+
+model ProgramAssignment {
+  id        String   @id @default(cuid())
+  athleteId String
+  templateId String // frozen to a specific version — never repoints
+  startDate DateTime
+  status    String   @default("active") // active | paused | completed | abandoned
+
+  athlete          Athlete           @relation(fields: [athleteId], references: [id])
+  template         ProgramTemplate   @relation(fields: [templateId], references: [id])
+  workoutInstances WorkoutInstance[]
+}
+
+// A concrete, dated occurrence of a workout, generated from the program's schedule
+model WorkoutInstance {
+  id                  String    @id @default(cuid())
+  assignmentId        String
+  scheduledDate       DateTime
+  weekNumber          Int
+  dayKey              String // matches a day entry in the program JSON
+  status              String    @default("pending") // pending | completed | missed | excused | skipped
+  excuseReason        String? // required when status = "excused"; kid-entered
+  excusedAt           DateTime?
+  rescheduledFromDate DateTime? // original scheduledDate, set if this instance was moved
+  rescheduledAt       DateTime?
+  skipCheckInKey      String? // which gated check-in caused status = "skipped" — system-initiated
+  skippedAt           DateTime?
+
+  assignment ProgramAssignment @relation(fields: [assignmentId], references: [id])
+  result     WorkoutResult?
+}
+
+model Exercise {
+  id            String  @id @default(cuid())
+  slug          String  @unique // "wall-scoops"
+  sportId       String? // null = generic/cross-sport (e.g. general mobility)
+  name          String
+  description   String
+  instructions  String
+  scoringType   String // "measurement" | "reps" | "count" | "boolean" | "scale" — see §4 Scoring Types
+  scoringConfig String // JSON, shape depends on scoringType — see §4
+  xpValue       Int
+  tags          String? // JSON array, e.g. ["pitching"]
+  mediaUrl      String? // reserved for future use, nullable
+
+  metricLinks ExerciseMetric[]
+}
+
+// Which metrics an exercise is understood to influence — informational/analytics only
+model ExerciseMetric {
+  id         String @id @default(cuid())
+  exerciseId String
+  metricId   String
+
+  exercise Exercise @relation(fields: [exerciseId], references: [id])
+  metric   Metric   @relation(fields: [metricId], references: [id])
+
+  @@unique([exerciseId, metricId])
+}
+
+// Metric catalog — per sport, seeded from content-pack JSON like Exercises
+model Metric {
+  id             String  @id @default(cuid())
+  sportId        String // "baseball"
+  key            String // "pitch_velocity"
+  label          String // "Pitch Velocity"
+  unit           String // "mph"
+  higherIsBetter Boolean @default(true) // false for e.g. sprint time
+  description    String?
+
+  entries       MetricEntry[]
+  exerciseLinks ExerciseMetric[]
+  subscriptions AthleteMetricSubscription[]
+
+  @@unique([sportId, key])
+}
+
+// The "checkbox per kid, per sport" — which metrics this athlete is actively tracking
+model AthleteMetricSubscription {
+  id        String   @id @default(cuid())
+  athleteId String
+  metricId  String
+  createdAt DateTime @default(now())
+
+  athlete Athlete @relation(fields: [athleteId], references: [id])
+  metric  Metric  @relation(fields: [metricId], references: [id])
+
+  @@unique([athleteId, metricId])
+}
+
+model WorkoutResult {
+  id                String    @id @default(cuid())
+  workoutInstanceId String    @unique
+  athleteId         String
+  completedAt       DateTime  @default(now())
+  exerciseResults   String // JSON array of {exerciseSlug, scoringType, value, notes}
+  xpEarned          Int
+  parentNote        String?
+  editedAt          DateTime? // set whenever the kid corrects a logged result
+
+  workoutInstance WorkoutInstance @relation(fields: [workoutInstanceId], references: [id])
+  athlete         Athlete         @relation(fields: [athleteId], references: [id])
+  editLog         ResultEditLog[]
+}
+
+// Transparent audit trail for corrections — same honor-system pattern as excused misses
+model ResultEditLog {
+  id              String   @id @default(cuid())
+  workoutResultId String
+  previousValue   String // JSON snapshot of exerciseResults before this edit
+  editedAt        DateTime @default(now())
+
+  workoutResult WorkoutResult @relation(fields: [workoutResultId], references: [id])
+}
+
+model MetricEntry {
+  id         String   @id @default(cuid())
+  athleteId  String
+  metricId   String
+  value      Float
+  recordedAt DateTime @default(now())
+  source     String // "manual" | "workout_result"
+
+  athlete Athlete @relation(fields: [athleteId], references: [id])
+  metric  Metric  @relation(fields: [metricId], references: [id])
+}
+
+// Answers to check-in prompts. The check-in *definitions* are file-based
+// (sport.json / program JSON), not DB rows.
+model CheckInResponse {
+  id         String   @id @default(cuid())
+  athleteId  String
+  checkInKey String // matches a key defined in sport.json or a program's JSON
+  scope      String // "sport" | "program"
+  scopeId    String // sportId, or programAssignment.id when scope = "program"
+  value      String // JSON, shape depends on the check-in's own scoringType
+  recordedAt DateTime @default(now())
+
+  athlete Athlete @relation(fields: [athleteId], references: [id])
+}
+
+model Achievement {
+  id          String @id // "streak-7", "first-pr-velocity"
+  name        String
+  description String
+  iconKey     String
+  criteria    String // JSON rule: {type, op?, value?} — see architecture.md §4
+
+  athletes AthleteAchievement[]
+}
+
+model AthleteAchievement {
+  id            String   @id @default(cuid())
+  athleteId     String
+  achievementId String
+  earnedAt      DateTime @default(now())
+
+  athlete     Athlete     @relation(fields: [athleteId], references: [id])
+  achievement Achievement @relation(fields: [achievementId], references: [id])
+}
+
+model XpEvent {
+  id        String   @id @default(cuid())
+  athleteId String
+  amount    Int
+  reason    String // "workout_complete" | "pr" | "streak_bonus"
+  createdAt DateTime @default(now())
+
+  athlete Athlete @relation(fields: [athleteId], references: [id])
+}

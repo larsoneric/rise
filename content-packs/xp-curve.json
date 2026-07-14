@@ -1,0 +1,14 @@
+{
+  "levels": [
+    { "level": 1, "xpRequired": 0 },
+    { "level": 2, "xpRequired": 150 },
+    { "level": 3, "xpRequired": 350 },
+    { "level": 4, "xpRequired": 600 },
+    { "level": 5, "xpRequired": 900 },
+    { "level": 6, "xpRequired": 1250 },
+    { "level": 7, "xpRequired": 1650 },
+    { "level": 8, "xpRequired": 2100 },
+    { "level": 9, "xpRequired": 2600 },
+    { "level": 10, "xpRequired": 3150 }
+  ]
+}
