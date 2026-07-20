@@ -18,8 +18,8 @@ const sport = {
 const metrics = {
   sport: "testball",
   metrics: [
-    { key: "throw_speed", label: "Throw Speed", unit: "mph", higherIsBetter: true },
-    { key: "lap_time", label: "Lap Time", unit: "seconds", higherIsBetter: false },
+    { key: "throw_speed", label: "Throw Speed", unit: "mph", direction: "higher_is_better" },
+    { key: "lap_time", label: "Lap Time", unit: "seconds", direction: "lower_is_better" },
   ],
 };
 

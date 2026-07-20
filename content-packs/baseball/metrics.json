@@ -5,36 +5,36 @@
       "key": "pitch_velocity",
       "label": "Pitch Velocity",
       "unit": "mph",
-      "higherIsBetter": true,
+      "direction": "higher_is_better",
       "description": "Fastball velocity off the mound, measured with a radar gun or pocket radar."
     },
     {
       "key": "strike_percentage",
       "label": "Strike Percentage",
       "unit": "%",
-      "higherIsBetter": true,
+      "direction": "higher_is_better",
       "description": "Strikes thrown as a percentage of total pitches in a bullpen or game outing."
     },
     {
       "key": "sixty_yard_dash",
       "label": "60-Yard Dash",
       "unit": "seconds",
-      "higherIsBetter": false,
+      "direction": "lower_is_better",
       "description": "Sprint time over 60 yards — the standard baseball speed test."
     },
     {
       "key": "weight",
       "label": "Weight",
       "unit": "lb",
-      "higherIsBetter": true,
-      "description": "Body weight — tracked to see healthy growth over a season."
+      "direction": "neutral",
+      "description": "Body weight — tracked to chart healthy growth over a season, no better or worse."
     },
     {
       "key": "height",
       "label": "Height",
       "unit": "in",
-      "higherIsBetter": true,
-      "description": "Height in inches."
+      "direction": "neutral",
+      "description": "Height in inches — growth tracking."
     }
   ]
 }

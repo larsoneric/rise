@@ -1,0 +1,87 @@
+{
+  "slug": "u11-touch-and-finish",
+  "sport": "soccer",
+  "name": "U11 Touch & Finish",
+  "description": "A short two-week block sharpening close control and finishing: cone work every session, shooting twice a week.",
+  "durationWeeks": 2,
+  "daysPerWeek": 3,
+  "goals": [
+    { "key": "finishing", "label": "Sharper finishing", "metricKey": "shot_speed", "targetValue": 45 },
+    { "key": "touch_trend", "label": "Juggling progress", "metricKey": "juggling_record" },
+    { "key": "first_touch", "label": "Cleaner first touch" }
+  ],
+  "schedule": [
+    {
+      "week": 1,
+      "days": [
+        {
+          "dayKey": "mon",
+          "title": "Touch Day",
+          "estimatedMinutes": 20,
+          "blocks": [
+            { "label": "Ball Work", "exercises": [{ "exerciseSlug": "cone-dribbling", "sets": 3, "reps": 6 }] }
+          ]
+        },
+        {
+          "dayKey": "wed",
+          "title": "Finishing Day",
+          "estimatedMinutes": 25,
+          "blocks": [
+            { "label": "Ball Work", "exercises": [{ "exerciseSlug": "cone-dribbling", "sets": 2, "reps": 6 }] },
+            { "label": "Shooting", "exercises": [{ "exerciseSlug": "shooting-accuracy" }] }
+          ]
+        },
+        {
+          "dayKey": "fri",
+          "title": "Touch + Finish",
+          "estimatedMinutes": 25,
+          "blocks": [
+            { "label": "Ball Work", "exercises": [{ "exerciseSlug": "cone-dribbling", "sets": 3, "reps": 6 }] },
+            { "label": "Shooting", "exercises": [{ "exerciseSlug": "shooting-accuracy", "scoringOverride": { "targetAttempts": 12 } }] }
+          ]
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "days": [
+        {
+          "dayKey": "mon",
+          "title": "Touch Day",
+          "estimatedMinutes": 20,
+          "blocks": [
+            { "label": "Ball Work", "exercises": [{ "exerciseSlug": "cone-dribbling", "sets": 4, "reps": 6 }] }
+          ]
+        },
+        {
+          "dayKey": "wed",
+          "title": "Finishing Day",
+          "estimatedMinutes": 25,
+          "blocks": [
+            { "label": "Ball Work", "exercises": [{ "exerciseSlug": "cone-dribbling", "sets": 2, "reps": 6 }] },
+            { "label": "Shooting", "exercises": [{ "exerciseSlug": "shooting-accuracy", "scoringOverride": { "targetAttempts": 12 } }] }
+          ]
+        },
+        {
+          "dayKey": "fri",
+          "title": "Touch + Finish",
+          "estimatedMinutes": 25,
+          "blocks": [
+            { "label": "Ball Work", "exercises": [{ "exerciseSlug": "cone-dribbling", "sets": 4, "reps": 6 }] },
+            { "label": "Shooting", "exercises": [{ "exerciseSlug": "shooting-accuracy", "scoringOverride": { "targetAttempts": 15 } }] }
+          ]
+        }
+      ]
+    }
+  ],
+  "checkIns": [
+    {
+      "key": "shooting_legs_check",
+      "label": "Legs fresh enough to strike the ball hard today?",
+      "scoringType": "boolean",
+      "scoringConfig": { "passLabel": "Fresh", "failLabel": "Too heavy" },
+      "frequency": "on_shooting_days",
+      "gate": { "failWhen": { "equals": false }, "onFail": "skip_workout" }
+    }
+  ]
+}

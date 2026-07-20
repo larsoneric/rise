@@ -1,15 +1,33 @@
 import { useEffect, useState } from "react";
-import { Badge, Button, Card, Group, NumberInput, Select, Stack, Table, Text, TextInput, Title } from "@mantine/core";
-import { api, type Athlete } from "../api";
+import {
+  Badge,
+  Button,
+  Card,
+  CheckIcon,
+  ColorSwatch,
+  Divider,
+  Group,
+  Modal,
+  NumberInput,
+  Select,
+  Stack,
+  Switch,
+  Table,
+  Text,
+  TextInput,
+  Title,
+} from "@mantine/core";
+import { api, type Athlete, type ColorTheme, type SubscriptionRow } from "../api";
 
 const COLORS = ["blue", "green", "red", "pink"];
 
-/** Admin Athletes page (M1, Mantine restyle in M2): add + list. */
+/** Admin Athletes: add/list + per-athlete Manage modal (hue pick, metric subscriptions). */
 export default function AthletesPage() {
   const [athletes, setAthletes] = useState<Athlete[]>([]);
   const [name, setName] = useState("");
   const [birthYear, setBirthYear] = useState<number | string>("");
   const [avatarColor, setAvatarColor] = useState<string>("blue");
+  const [managing, setManaging] = useState<Athlete | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const refresh = () => {
@@ -65,21 +83,135 @@ export default function AthletesPage() {
               <Table.Tr>
                 <Table.Th>Name</Table.Th>
                 <Table.Th>Birth year</Table.Th>
-                <Table.Th>Color</Table.Th>
+                <Table.Th>Theme</Table.Th>
+                <Table.Th />
               </Table.Tr>
             </Table.Thead>
             <Table.Tbody>
-              {athletes.map((a) => (
-                <Table.Tr key={a.id}>
-                  <Table.Td fw={600}>{a.name}</Table.Td>
-                  <Table.Td>{a.birthYear ?? "—"}</Table.Td>
-                  <Table.Td>{a.avatarColor ? <Badge color={a.avatarColor}>{a.avatarColor}</Badge> : "—"}</Table.Td>
-                </Table.Tr>
-              ))}
+              {athletes.map((a) => {
+                const prefs = a.preferences ? (JSON.parse(a.preferences) as Record<string, unknown>) : {};
+                return (
+                  <Table.Tr key={a.id}>
+                    <Table.Td fw={600}>{a.name}</Table.Td>
+                    <Table.Td>{a.birthYear ?? "—"}</Table.Td>
+                    <Table.Td>
+                      <Badge color={(prefs.colorThemeId as string) ?? "gray"} variant="light">
+                        {(prefs.colorThemeId as string) ?? "default"}
+                      </Badge>
+                    </Table.Td>
+                    <Table.Td>
+                      <Button size="compact-xs" variant="subtle" onClick={() => setManaging(a)}>
+                        Manage
+                      </Button>
+                    </Table.Td>
+                  </Table.Tr>
+                );
+              })}
             </Table.Tbody>
           </Table>
         )}
       </Card>
+
+      {managing && <ManageModal athlete={managing} onClose={() => { setManaging(null); refresh(); }} />}
     </Stack>
+  );
+}
+
+function ManageModal({ athlete, onClose }: { athlete: Athlete; onClose: () => void }) {
+  const [themes, setThemes] = useState<ColorTheme[]>([]);
+  const [subscriptions, setSubscriptions] = useState<SubscriptionRow[]>([]);
+  const [hue, setHue] = useState<string | null>(() => {
+    const prefs = athlete.preferences ? (JSON.parse(athlete.preferences) as Record<string, unknown>) : {};
+    return (prefs.colorThemeId as string) ?? null;
+  });
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    api.getColorThemes().then(setThemes).catch(() => setThemes([]));
+    api.getSubscriptions(athlete.id).then(setSubscriptions).catch((e: Error) => setError(e.message));
+  }, [athlete.id]);
+
+  const pickHue = (id: string) => {
+    setHue(id);
+    api.updateAthlete(athlete.id, { preferences: { colorThemeId: id } }).catch((e: Error) => setError(e.message));
+  };
+
+  const toggle = (row: SubscriptionRow, subscribed: boolean) => {
+    setSubscriptions((cur) => cur.map((r) => (r.metricId === row.metricId ? { ...r, subscribed } : r)));
+    api.toggleSubscription(athlete.id, row.metricId, subscribed).catch((e: Error) => {
+      setError(e.message);
+      setSubscriptions((cur) => cur.map((r) => (r.metricId === row.metricId ? { ...r, subscribed: !subscribed } : r)));
+    });
+  };
+
+  const bySport = new Map<string, SubscriptionRow[]>();
+  for (const row of subscriptions) {
+    bySport.set(row.sportId, [...(bySport.get(row.sportId) ?? []), row]);
+  }
+
+  return (
+    <Modal opened onClose={onClose} title={`Manage: ${athlete.name}`}>
+      <Stack gap="md">
+        <div>
+          <Text fw={600} fz="sm" mb={6}>
+            Favorite color (their app theme)
+          </Text>
+          <Group gap="sm">
+            {themes.map((t) => (
+              <ColorSwatch
+                key={t.id}
+                component="button"
+                type="button"
+                color={t.baseColor}
+                size={36}
+                style={{ cursor: "pointer" }}
+                onClick={() => pickHue(t.id)}
+                aria-label={`Theme ${t.displayName}`}
+              >
+                {hue === t.id && <CheckIcon size={14} color="white" />}
+              </ColorSwatch>
+            ))}
+          </Group>
+        </div>
+
+        <Divider />
+
+        <div>
+          <Text fw={600} fz="sm" mb={2}>
+            Tracked metrics
+          </Text>
+          <Text fz="xs" c="dimmed" mb="xs">
+            Only checked metrics show up on {athlete.name}'s Metrics page.
+          </Text>
+          {[...bySport.entries()].map(([sportId, rows]) => (
+            <div key={sportId}>
+              <Text fz="xs" c="dimmed" tt="uppercase" mt="xs" mb={4}>
+                {sportId}
+              </Text>
+              <Stack gap={6}>
+                {rows.map((row) => (
+                  <Switch
+                    key={row.metricId}
+                    label={`${row.label} (${row.unit})`}
+                    checked={row.subscribed}
+                    onChange={(e) => toggle(row, e.currentTarget.checked)}
+                  />
+                ))}
+              </Stack>
+            </div>
+          ))}
+          {subscriptions.length === 0 && <Text c="dimmed" fz="sm">No metrics in the catalog yet.</Text>}
+        </div>
+
+        {error && (
+          <Text c="red" fz="sm">
+            {error}
+          </Text>
+        )}
+        <Group justify="flex-end">
+          <Button onClick={onClose}>Done</Button>
+        </Group>
+      </Stack>
+    </Modal>
   );
 }

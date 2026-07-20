@@ -219,11 +219,15 @@ export type ProgramDefinition = z.infer<typeof programSchema>;
 
 // ---------- Metric catalog ----------
 
+export const METRIC_DIRECTIONS = ["higher_is_better", "lower_is_better", "neutral"] as const;
+export type MetricDirection = (typeof METRIC_DIRECTIONS)[number];
+
 export const metricSchema = z.strictObject({
   key: keySchema,
   label: z.string().min(1),
   unit: z.string().min(1),
-  higherIsBetter: z.boolean(),
+  // "neutral" = tracked without a better/worse (height, weight) — resolved decision 2026-07-14
+  direction: z.enum(METRIC_DIRECTIONS),
   description: z.string().optional(),
 });
 

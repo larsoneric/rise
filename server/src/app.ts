@@ -14,6 +14,8 @@ import assignmentRoutes from "./routes/assignments.js";
 import workoutRoutes from "./routes/workouts.js";
 import checkInRoutes from "./routes/checkIns.js";
 import gamificationRoutes from "./routes/gamification.js";
+import themeRoutes from "./routes/themes.js";
+import reportRoutes from "./routes/reports.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
@@ -45,6 +47,8 @@ export async function buildApp(opts: BuildAppOptions = {}): Promise<FastifyInsta
   await app.register(workoutRoutes);
   await app.register(checkInRoutes);
   await app.register(gamificationRoutes);
+  await app.register(themeRoutes);
+  await app.register(reportRoutes);
 
   // Serve the built SPA (web/dist copied to server/public in the Docker build).
   // In dev the Vite dev server proxies /api here instead, and public/ doesn't exist.

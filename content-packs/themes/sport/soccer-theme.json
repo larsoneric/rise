@@ -1,0 +1,12 @@
+{
+  "id": "soccer-theme",
+  "displayName": "Soccer",
+  "terminology": {
+    "workout": "Session",
+    "exercise": "Drill",
+    "program": "Training Block",
+    "coach": "Coach",
+    "athlete": "Player"
+  },
+  "iconSetKey": "soccer"
+}

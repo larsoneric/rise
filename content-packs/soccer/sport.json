@@ -1,0 +1,15 @@
+{
+  "id": "soccer",
+  "name": "Soccer",
+  "sportThemeId": "soccer-theme",
+  "defaultColorThemeId": "green",
+  "checkIns": [
+    {
+      "key": "legs_feel",
+      "label": "How are your legs feeling today?",
+      "scoringType": "scale",
+      "scoringConfig": { "min": 1, "max": 5, "labels": ["Dead", "Heavy", "OK", "Fresh", "Springy"] },
+      "frequency": "every_workout"
+    }
+  ]
+}

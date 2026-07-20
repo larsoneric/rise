@@ -1,0 +1,25 @@
+[
+  {
+    "slug": "cone-dribbling",
+    "sport": "soccer",
+    "name": "Cone Dribbling",
+    "description": "Tight-touch dribbling through a cone slalom — close control at speed.",
+    "instructions": "Set 6 cones two feet apart in a line. Dribble through using both feet, inside and outside touches, then back. That's one run. Keep the ball within a step of your feet — speed comes after control.",
+    "scoringType": "reps",
+    "scoringConfig": { "unit": "reps", "targetValue": 6 },
+    "xpValue": 10,
+    "tags": ["ball_work"]
+  },
+  {
+    "slug": "shooting-accuracy",
+    "sport": "soccer",
+    "name": "Shooting Accuracy",
+    "description": "Placed shots at the corners — score goals, count your makes.",
+    "instructions": "Mark the two lower corners of the goal (cones or a rebounder's corners). From the edge of the box, shoot at a called corner with your laces or instep. Count shots that hit the target zone. Both feet — alternate every shot.",
+    "scoringType": "count",
+    "scoringConfig": { "targetAttempts": 10, "label": "On-target shots" },
+    "xpValue": 15,
+    "tags": ["shooting"],
+    "metricKeys": ["shot_speed"]
+  }
+]

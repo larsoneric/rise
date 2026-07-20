@@ -7,12 +7,12 @@ Backlog for the Youth Athlete Development Tracker. Governed by `execution-plan.m
 | Milestone | To Do | In Progress | Completed | Deferred |
 |---|---|---|---|---|
 | M1 — Skeleton | 0 | 0 | 18 | 0 |
-| M2 — Program Engine + Content | 0 | 0 | 23 | 0 |
+| M2 — Program Engine + Content | 0 | 0 | 24 | 0 |
 | M3 — Assignment + Scheduling | 0 | 0 | 19 | 0 |
 | M4 — Gamification | 0 | 0 | 16 | 0 |
-| M5 — Child Dashboard (🎯 MVP) | 13 | 0 | 0 | 0 |
-| M6 — Admin Reports | 6 | 0 | 0 | 0 |
-| M7 — Theming + Multi-Sport | 6 | 0 | 0 | 0 |
+| M5 — Child Dashboard (🎯 MVP) | 0 | 0 | 12 | 1 |
+| M6 — Admin Reports | 0 | 0 | 6 | 0 |
+| M7 — Theming + Multi-Sport | 0 | 0 | 6 | 0 |
 
 *(Update this table whenever a task moves sections — it's a quick-glance summary, not a separate source of truth.)*
 
@@ -60,6 +60,7 @@ Backlog for the Youth Athlete Development Tracker. Governed by `execution-plan.m
 *(none)*
 
 ### Completed
+- [x] Rework `Metric.higherIsBetter` to three-way `direction` (`higher_is_better`/`lower_is_better`/`neutral`) (added 2026-07-14 after user direction, done 2026-07-15 — migration `20260714210000_metric_direction` backfills existing rows; height/weight now `neutral` in `metrics.json` and the loader reconciled them live (`updated: 2, unchanged: 3`); goal-progress adds neutral closeness math (`min/max` ratio, tested from both sides); admin Metrics page shows a three-way Direction select + gray "tracked" badge, verified in browser; exercise `measurement` direction deliberately stays two-way; server 198/198, web 6/6, E2E 2/2)
 - [x] Rework color themes to Mantine base-color format (added + done 2026-07-14 after user direction — `ColorTheme` JSON is now `{id, displayName, baseColor, accentColor?}`; web generates the 10-shade palette via `@mantine/colors-generator`; custom `--primary`-style CSS removed from `web/`; schema/content/tests updated, server 83/83 + web 2/2 + E2E 2/2 green; stale old-shape files under `data/themes/color/` deleted so they reseeded in the new shape)
 - [x] Add Mantine to `web/` (done 2026-07-14 — @mantine/core + @mantine/hooks, `MantineProvider` with `defaultColorScheme="auto"` (prefers-color-scheme + device-local override per resolved decision), `brand` color scale matching the blue theme's CSS variables; dark mode verified in browser)
 - [x] Restyle the M1 screens with Mantine components (done 2026-07-14 — child picker/empty state, admin password prompt, admin Athletes page; all visible strings preserved; web Vitest 2/2 and Playwright E2E 2/2 green after restyle)
@@ -157,46 +158,45 @@ Backlog for the Youth Athlete Development Tracker. Governed by `execution-plan.m
 ## M5 — Child Dashboard (🎯 MVP)
 
 ### To Do
-- [ ] Build child Home dashboard: today's workout CTA / rest-day state, level, XP bar, streak, recent achievements, PRs, active programs, activity timeline
-- [ ] Wire due check-in prompts into the Home dashboard flow, incl. handling a gate-triggered `skipped` outcome (kid sees a clear "today's workout was skipped — [reason]" state, not a silent disappearance)
-- [ ] Build child Progress page (program completion %; goal rendering per architecture.md §4 — progress bar for `metricKey`+`targetValue` goals, line chart for `metricKey`-only goals, plain label for qualitative goals)
-- [ ] Build child Metrics page (subscription-driven visibility, manual entry form, per-metric history chart)
-- [ ] Build child Achievements page (badge case)
-- [ ] Build child History page (past workouts; excused/rescheduled/edited/**skipped** states clearly labeled, skipped showing the triggering check-in)
-- [ ] Implement `AthleteMetricSubscription` toggle UI in admin Athletes page
-- [ ] Implement `GET/POST /api/athletes/:id/metric-subscriptions`, `POST /api/athletes/:id/metrics/entries`
-- [ ] Wire `ThemeProvider` to apply the athlete's color theme — generate the Mantine palette from the theme's `baseColor` via `@mantine/colors-generator` — plus sport terminology, with light/dark via Mantine's color scheme (`prefers-color-scheme` default + manual override) and per-athlete hue selection (single-sport baseline) *(text updated 2026-07-14 per color-theme rework)*
-- [ ] Build simple color-hue picker (blue/green/red/pink) in admin Athletes page or first-time athlete setup, writing to `Athlete.preferences.colorThemeId`
-- [ ] Build light/dark/system mode toggle in child UI, persisted device-locally
-- [ ] Write first full Playwright E2E: athlete picker → today's workout → complete each scoring type → XP/streak update → excuse a miss → reschedule check → a gated check-in failing and the workout auto-skipping → history
-- [ ] Manual QA pass on a real phone/tablet over home WiFi — **🎯 confirm MVP checkpoint**: all M1–M5 tasks complete and E2E green before treating this as shipped
+*(none)*
 
 ### In Progress
 *(none)*
 
 ### Completed
-*(none)*
+- [x] Build child Home dashboard (done 2026-07-15 — greeting/avatar/switch, Level badge + XP progress bar + 🔥 streak from `/stats`, due check-ins, today cards, latest badges, active plans with completion bars, recent-activity timeline; component-tested incl. TWO concurrent assignments = two cards; verified live at mobile width)
+- [x] Wire due check-in prompts into the Home dashboard flow (done 2026-07-15 — prompts render ABOVE today's cards; a workout whose assignment has an unanswered GATED check-in has Start disabled ("Answer your check-in first"), enforced again by a deep-link guard on the runner; on gate fail the kid gets a persistent "Today's training was skipped — [reason]" alert + the card flips to its skipped state (E2E caught the alert being unmounted by the refresh — moved to Home state so it persists); pass path proceeds normally — all E2E-proven both viewports)
+- [x] Build child Progress page (done 2026-07-15 — per-program completion % bar + the §4 three-way goal branching verified live against the REAL v2 program: velocity/command target bars (50/55 mph @ 91%), "Healthy growth" weight trend line chart (@mantine/charts), four qualitative GOAL labels; empty-state hints point at the Metrics page)
+- [x] Build child Metrics page (done 2026-07-15 — subscription-driven visibility (server-enforced), manual entry per metric (childSafe), history line charts; directional metrics show a "best" chip, NEUTRAL metrics (weight/height) chart without any better/worse framing)
+- [x] Build child Achievements page (done 2026-07-15 — all 14 real badges, earned lit with date, locked dimmed+grayscale; "1 of 14 earned" verified live after the Rookie award)
+- [x] Build child History page (done 2026-07-15 — all four non-completed states distinct with their detail: excused + reason, rescheduled + original date, edited ×N + last-edit date, skipped + triggering check-in named; M3 build extended with ChildShell nav + edit detail line; E2E asserts each)
+- [x] Implement `AthleteMetricSubscription` toggle UI in admin Athletes page (done 2026-07-15 — per-athlete Manage modal, switches grouped by sport with optimistic toggle + rollback; real-click verified in browser (an earlier failure was the test harness's synthetic events, not the UI))
+- [x] Wire `ThemeProvider` (done 2026-07-15 — `RiseThemeProvider` owns the `MantineProvider`: athlete's `preferences.colorThemeId` → color theme `baseColor` → 10-shade palette via `@mantine/colors-generator`, swapped live per athlete (verified: Miles pink, others default blue); sport terminology via `t()` (visible: "training sessions" on Progress/rest-day copy); light/dark rides Mantine's color scheme)
+- [x] Build simple color-hue picker (done 2026-07-15 — four `ColorSwatch` buttons in the admin Manage modal writing `preferences.colorThemeId` via `PATCH /api/athletes/:id`; hue×mode independence verified live: switched dark→light with pink selected, hue persisted)
+- [x] Build light/dark/system mode toggle in child UI (done 2026-07-15 — ☀️/🌙/Auto SegmentedControl in the child header, persisted device-locally by Mantine's color-scheme manager, deliberately not a DB field)
+- [x] Write first full Playwright E2E (done 2026-07-15 — `child-flow.spec.ts` on desktop + Pixel 7, each against its own seeded athlete: picker → gated check-in BLOCKS its workout → complete a day containing all five scoring types (widgets driven individually) → XP + ROOKIE badge on celebration → stats update → excuse a miss (streak survives: 🔥 1) → retroactive reschedule to today + complete it → gate FAILS → visible skip alert + skipped card → history asserts excused/skipped/moved/completed distinctly; provisioning via `server/scripts/seedE2E.ts` (fresh DB + real-pack-plus-overlay content merge) inside the webServer bootstrap since Playwright starts webServer before globalSetup)
+- [x] Implement `GET/POST /api/athletes/:id/metric-subscriptions`, `POST /api/athletes/:id/metrics/entries` (done 2026-07-15 — admin-gated toggle (idempotent), childSafe entries rejected for unsubscribed metrics, plus `GET /api/athletes/:id/metrics` (subscription-driven visibility per §9, proven: unsubscribed metrics absent), read-only `GET /api/themes/{color,sport}` pulled forward from M7 for ThemeProvider, and `PATCH /api/athletes/:id` with shallow preference merge for the hue picker; 8 integration tests)
 
 ### Deferred
-*(none)*
+- [ ] ⏸ Manual QA pass on a real phone/tablet over home WiFi — **🎯 confirm MVP checkpoint** *(deferred 2026-07-15 by user request — needs a human with a phone; everything else in M1–M5 is complete and E2E-green, so this doesn't block M6/M7. App reachable at `http://192.168.86.102:3000` (or `docker compose up -d --build`); demo data: Miles/pink/completed, SkipKid/skipped, RestKid/rest-day. Check this off only after the real-device pass.)*
 
 ---
 
 ## M6 — Admin Reports
 
 ### To Do
-- [ ] Implement `GET /api/reports/completion` (per athlete, per program)
-- [ ] Implement `GET /api/reports/metrics-summary`
-- [ ] Include excused-day counts and edit counts in report queries
-- [ ] Build admin Reports page (completion, metrics summary, excused/edit transparency)
-- [ ] Build admin Dashboard page (at-a-glance: athletes, active programs, today's completion status)
-- [ ] Write Playwright E2E: admin flow (add athlete → import program → assign → toggle metric subscriptions → view reports)
+*(none)*
 
 ### In Progress
 *(none)*
 
 ### Completed
-*(none)*
+- [x] Build admin Reports page (done 2026-07-15 — completion table with per-assignment progress bar and SEPARATE Excused/Skipped/Missed/Edited badge columns (tooltips explain each; header text states the separation is deliberate), streak column, metrics summary table with direction-aware best (neutral badged "tracked", no best); verified live: Miles edited=1, SkipKid skipped=1, distinct)
+- [x] Build admin Dashboard page (done 2026-07-15 — stat cards (athletes / active programs / done-today), per-athlete today table with ONE status chip per active assignment scheduled today (multi-assignment reality, integration-tested with two programs) and an explicit rest-day badge; now the `/admin` index route)
+- [x] Write Playwright E2E: admin flow (done 2026-07-15 — `admin-flow.spec.ts` on desktop + Pixel 7 against real data: login → add athlete → the content-synced program visible in Programs ("import" is the automatic sync, by design) → assign via the modal → real-click metric subscription toggle with persistence proven by reopening the modal → dashboard today row (chip or rest-day, never blank) → reports show the fresh assignment with 0%, the transparency columns, and the subscribed metric)
+- [x] Implement `GET /api/reports/completion` (done 2026-07-15 — per athlete, per assignment: full per-status counts + completion %, streak via `gamificationEngine.calculateStreak` (proven identical to the engine, excused-preserves included), lazy missed-sweep before counting)
+- [x] Implement `GET /api/reports/metrics-summary` (done 2026-07-15 — per subscribed metric: entry count, latest, direction-aware best (lower-is-better proven, NEUTRAL has no best), change since first entry; unsubscribed metrics absent)
+- [x] Include excused-day counts and edit counts in report queries (done 2026-07-15 — explicit `excusedDays`/`skippedDays`/`editedResults`/`totalEdits` fields; the transparency fixture (excused + twice-edited + skipped in one assignment) asserts all three states distinctly, never lumped; plus `GET /api/reports/today` for the dashboard per the M6 resolved decision — both-active-assignments-today case tested)
 
 ### Deferred
 *(none)*
@@ -206,18 +206,18 @@ Backlog for the Youth Athlete Development Tracker. Governed by `execution-plan.m
 ## M7 — Theming + Multi-Sport Proof
 
 ### To Do
-- [ ] Finalize `ThemeProvider` Mantine-palette injection + terminology substitution *(text updated 2026-07-14 per color-theme rework)*
-- [ ] Build admin Themes page (list/edit sport + color themes, read/write `/data/themes`)
-- [ ] **[content]** Author the Soccer dummy content pack — `content-packs/soccer/sport.json`, 1–2 exercises, one short program
-- [ ] Verify child + admin flows work end-to-end for Soccer with zero code changes (content only)
-- [ ] Re-run the Playwright E2E suite against Soccer to prove no baseball hardcoding
-- [ ] Polish pass: icon sets per sport theme, mobile responsiveness check across both themes
+*(none)*
 
 ### In Progress
 *(none)*
 
 ### Completed
-*(none)*
+- [x] Finalize `ThemeProvider` Mantine-palette injection + terminology substitution (done 2026-07-15 — fixed the one real single-sport assumption found in the M7 hardcoding grep: `t()` read `sportThemes[0]` (always baseball alphabetically); terminology now resolves from the athlete's PRIMARY sport (most recent active assignment, per the M7 resolved decision) and `t()` applied to the remaining child screens (celebration title, rest-day copy); verified live: a two-sport Miles shows soccer's "Session" wording with his pink hue and dark mode untouched)
+- [x] Build admin Themes page (done 2026-07-15 — color themes (swatch + ColorInput edit) and sport themes (terminology key→value editor) reading/writing `/data/themes` via new admin-gated `POST /api/themes/:type` (schema-validated, file-per-theme); 2 integration tests incl. 401/400 paths and GET reflecting writes)
+- [x] **[content]** Author the Soccer dummy content pack (done 2026-07-15 — `soccer/sport.json` (legs_feel check-in), 2 exercises (cone-dribbling reps, shooting-accuracy count w/ `shooting` tag + shot_speed link), `metrics.json` (shot_speed/sprint_20m/juggling_record incl. all three directions), the 2-week "U11 Touch & Finish" program with target/trend/qualitative goals AND an `on_shooting_days` boolean-gated check-in — every generic mechanism exercised by pure content; `themes/sport/soccer-theme.json` terminology; content-pack validation suite auto-discovered it all: 27/27)
+- [x] Verify child + admin flows work end-to-end for Soccer with zero code changes (done 2026-07-15 — zero files under `server/src` or `web/src` were touched to make Soccer WORK (the only src change this milestone was fixing the pre-existing `sportThemes[0]` bug + the Themes page/POST, both sport-agnostic); verified live: soccer assignment, mixed-sport home, terminology, icons)
+- [x] Re-run the Playwright E2E suite against Soccer (done 2026-07-15 — ALL THREE specs (child-flow, admin-flow, smoke) parameterized by `E2E_SPORT` fixture data (`e2e/fixtures/sports.ts` + soccer e2e overlay programs); baseball run 6/6, then `E2E_SPORT=soccer` run 6/6 with ZERO code changes between runs — full child flow (all five scoring types, gate skip in soccer's own check-in, "Session complete!" from soccer terminology) and full admin flow (assign U11 Touch & Finish, Shot Speed subscription, reports) on desktop + Pixel 7)
+- [x] Polish pass: icon sets per sport theme, mobile responsiveness across both themes (done 2026-07-15 — `iconSetKey` → emoji (⚾/⚽, 🏅 fallback) rendered on today cards and plan cards (mixed-sport days stay legible); side-by-side mobile (375px) screenshots: soccer-primary Miles (pink/dark/⚽+⚾/"session") vs baseball-primary SkipKid (blue/dark/⚾/"training session") — hue, mode, and sport proven fully independent axes)
 
 ### Deferred
 *(none)*

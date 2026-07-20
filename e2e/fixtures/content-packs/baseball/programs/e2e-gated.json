@@ -1,0 +1,45 @@
+{
+  "slug": "e2e-gated",
+  "sport": "baseball",
+  "name": "E2E Gated Program",
+  "description": "E2E-only program with an every-workout gated check-in.",
+  "durationWeeks": 2,
+  "daysPerWeek": 7,
+  "goals": [],
+  "schedule": [
+    {
+      "week": 1,
+      "days": [
+        { "dayKey": "mon", "title": "Gated Catch (Mon)", "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "catch-play" }] }] },
+        { "dayKey": "tue", "title": "Gated Catch (Tue)", "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "catch-play" }] }] },
+        { "dayKey": "wed", "title": "Gated Catch (Wed)", "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "catch-play" }] }] },
+        { "dayKey": "thu", "title": "Gated Catch (Thu)", "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "catch-play" }] }] },
+        { "dayKey": "fri", "title": "Gated Catch (Fri)", "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "catch-play" }] }] },
+        { "dayKey": "sat", "title": "Gated Catch (Sat)", "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "catch-play" }] }] },
+        { "dayKey": "sun", "title": "Gated Catch (Sun)", "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "catch-play" }] }] }
+      ]
+    },
+    {
+      "week": 2,
+      "days": [
+        { "dayKey": "mon", "title": "Gated Catch (Mon)", "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "catch-play" }] }] },
+        { "dayKey": "tue", "title": "Gated Catch (Tue)", "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "catch-play" }] }] },
+        { "dayKey": "wed", "title": "Gated Catch (Wed)", "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "catch-play" }] }] },
+        { "dayKey": "thu", "title": "Gated Catch (Thu)", "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "catch-play" }] }] },
+        { "dayKey": "fri", "title": "Gated Catch (Fri)", "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "catch-play" }] }] },
+        { "dayKey": "sat", "title": "Gated Catch (Sat)", "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "catch-play" }] }] },
+        { "dayKey": "sun", "title": "Gated Catch (Sun)", "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "catch-play" }] }] }
+      ]
+    }
+  ],
+  "checkIns": [
+    {
+      "key": "e2e_arm_gate",
+      "label": "How sore is your arm right now?",
+      "scoringType": "scale",
+      "scoringConfig": { "min": 0, "max": 5 },
+      "frequency": "every_workout",
+      "gate": { "failWhen": { "op": ">=", "value": 4 }, "onFail": "skip_workout" }
+    }
+  ]
+}

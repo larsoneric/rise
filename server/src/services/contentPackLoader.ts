@@ -215,7 +215,7 @@ export async function syncContentPacks(opts: SyncOptions): Promise<SyncSummary> 
         const data = {
           label: m.label,
           unit: m.unit,
-          higherIsBetter: m.higherIsBetter,
+          direction: m.direction,
           description: m.description ?? null,
         };
         const existing = await prisma.metric.findUnique({
@@ -227,7 +227,7 @@ export async function syncContentPacks(opts: SyncOptions): Promise<SyncSummary> 
         } else if (
           existing.label !== data.label ||
           existing.unit !== data.unit ||
-          existing.higherIsBetter !== data.higherIsBetter ||
+          existing.direction !== data.direction ||
           existing.description !== data.description
         ) {
           await prisma.metric.update({ where: { id: existing.id }, data });

@@ -1,0 +1,26 @@
+{
+  "sport": "soccer",
+  "metrics": [
+    {
+      "key": "shot_speed",
+      "label": "Shot Speed",
+      "unit": "mph",
+      "direction": "higher_is_better",
+      "description": "Ball speed on a driven shot, measured with a radar app or gun."
+    },
+    {
+      "key": "sprint_20m",
+      "label": "20m Sprint",
+      "unit": "seconds",
+      "direction": "lower_is_better",
+      "description": "Sprint time over 20 meters from a standing start."
+    },
+    {
+      "key": "juggling_record",
+      "label": "Juggling Record",
+      "unit": "touches",
+      "direction": "higher_is_better",
+      "description": "Most consecutive juggling touches without the ball dropping."
+    }
+  ]
+}

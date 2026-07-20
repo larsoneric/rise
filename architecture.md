@@ -156,7 +156,7 @@ model Metric {
   key            String              // "pitch_velocity"
   label          String              // "Pitch Velocity"
   unit           String              // "mph"
-  higherIsBetter Boolean  @default(true)  // false for e.g. sprint time
+  direction      String   @default("neutral") // "higher_is_better" | "lower_is_better" | "neutral" — see §4 (reworked 2026-07-14, was higherIsBetter Boolean)
   description    String?
   entries        MetricEntry[]
   exerciseLinks  ExerciseMetric[]
@@ -393,7 +393,7 @@ Five scoring types cover every exercise (and check-in). `scoringConfig` defines 
 | `boolean` | `{ "passLabel"?: string, "failLabel"?: string }` | `{ "passed": true }` | Mobility screen check, "completed full sequence" |
 | `scale` | `{ "min": number, "max": number, "labels"?: string[] }` | `{ "rating": 3 }` | Self-rated form quality, arm soreness, general body-feel check-in |
 
-One type absorbs time/distance/weight/velocity/day-counts under `measurement`, parameterized by unit + direction — same pattern `Metric.higherIsBetter` already uses, so it's one mental model instead of a growing enum every time a new sport needs a new unit.
+One type absorbs time/distance/weight/velocity/day-counts under `measurement`, parameterized by unit + direction — same pattern `Metric.direction` already uses, so it's one mental model instead of a growing enum every time a new sport needs a new unit. (Exercise `measurement` direction stays two-way — an exercise result is being scored, so it always has a better; `neutral` exists only on the metric catalog.)
 
 Example schedule entry using each type:
 
@@ -420,16 +420,16 @@ The workout runner UI picks its input component from `scoringType`: a stopwatch/
 {
   "sport": "baseball",
   "metrics": [
-    { "key": "pitch_velocity", "label": "Pitch Velocity", "unit": "mph", "higherIsBetter": true },
-    { "key": "sixty_yard_dash", "label": "60-Yard Dash", "unit": "seconds", "higherIsBetter": false },
-    { "key": "strike_percentage", "label": "Strike Percentage", "unit": "%", "higherIsBetter": true },
-    { "key": "weight", "label": "Weight", "unit": "lb", "higherIsBetter": true },
-    { "key": "height", "label": "Height", "unit": "in", "higherIsBetter": true }
+    { "key": "pitch_velocity", "label": "Pitch Velocity", "unit": "mph", "direction": "higher_is_better" },
+    { "key": "sixty_yard_dash", "label": "60-Yard Dash", "unit": "seconds", "direction": "lower_is_better" },
+    { "key": "strike_percentage", "label": "Strike Percentage", "unit": "%", "direction": "higher_is_better" },
+    { "key": "weight", "label": "Weight", "unit": "lb", "direction": "neutral" },
+    { "key": "height", "label": "Height", "unit": "in", "direction": "neutral" }
   ]
 }
 ```
 
-`higherIsBetter` drives PR (personal record) detection in the gamification engine — a sprint time PR is the *lowest* value, a velocity PR is the *highest*.
+**`direction` is three-way (reworked 2026-07-14, superseding the boolean `higherIsBetter`):** `higher_is_better` (velocity), `lower_is_better` (sprint time), or **`neutral`** for metrics that are simply tracked without a "better" — height and weight chart a growing kid's development, they aren't scores. Directional metrics drive goal-progress math and any record framing (a sprint PR is the *lowest* value, a velocity PR the *highest*); neutral metrics chart history only and never get better/worse framing in the UI.
 
 ### XP Level Curve JSON (content pack)
 
@@ -723,6 +723,9 @@ This makes content sync fully automatic on restart — no manual "import" step, 
 
 ## Resolved decisions
 
+- **Theming details pinned during M7 (added 2026-07-15):** terminology resolves from the athlete's **primary sport** = the sport of their most recent *active* assignment (falling back to the first sport theme when they have none) — fixing the M5 single-sport shortcut that always read the first theme alphabetically. When an athlete has concurrent assignments in different sports, prose terminology follows the primary sport while each workout/program card carries its own sport's icon (`iconSetKey` → emoji map in the web app: baseball ⚾, soccer ⚽, fallback 🏅) so mixed-sport days stay legible. Switching sports never touches hue (athlete preference) or mode (device preference) — they're stored independently and simply don't participate in sport resolution. `POST /api/themes/:type` (admin-gated) validates against the theme Zod schemas and writes to `/data/themes/<type>/<id>.json`, file-per-theme (§4's promote-to-repo flow stays a plain file copy). E2E suites are parameterized by an `E2E_SPORT` env selecting per-sport fixture data — the same spec files must pass for both sports with zero code changes, which is the milestone's acceptance criterion.
+- **Reports details pinned during M6 (added 2026-07-15):** report streaks call `gamificationEngine.calculateStreak` — reports never re-derive gamification rules (one source of truth). Completion rows expose `excusedDays`, `skippedDays`, `editedResults`, and `totalEdits` as explicit fields — the parent-facing half of the transparency mechanism, never lumped into an "incomplete" count. A third endpoint §6 didn't enumerate, `GET /api/reports/today`, feeds the admin dashboard's "today's completion status": one entry per active assignment scheduled today per athlete (the same multi-assignment-list reality as the child `/today`), with per-athlete rest-day flags. Report reads are unauthenticated like other GETs (household-LAN model; the admin gate covers mutations).
+- **Metric direction is three-way (added 2026-07-14, after user direction):** `Metric.higherIsBetter Boolean` is replaced by `Metric.direction: "higher_is_better" | "lower_is_better" | "neutral"`. Height and weight are `neutral` — tracked for a growing kid's development chart, never framed as better/worse. Exercise `measurement` scoring keeps its two-way direction (a scored result always has a better). Neutral metrics: goal-progress percent uses closeness (`min(latest,target)/max(latest,target)`); the M5 Metrics page charts them without directional framing. Migration `metric_direction` backfills existing rows from the boolean.
 - **Gamification details pinned during M4 (added 2026-07-14)** — precise semantics the M4 build needed that §3/§4 left open:
   - **Streak = consecutive training days**, walking backward from today. A scheduled day counts iff *every* instance that day is `completed` or `excused`; a day with any `missed` or **`skipped`** instance breaks the streak (skipped is safety-first and costs no XP, but it does interrupt the run of training days — confirmed with the user 2026-07-14). Rest days (no scheduled instances) are neutral — they neither break nor extend. Today is special: if today still has `pending` instances it's neutral (the streak isn't broken by a workout you haven't gotten to yet); once today is fully resolved it extends or breaks like any other day.
   - **PR semantics:** only `measurement` and `count` results. `measurement` uses the value with the exercise's `direction` (sprint PR = lowest, velocity PR = highest); `count` uses the success **ratio** (`successCount/attempts`), higher is better. The first-ever logged result for an exercise is a **baseline, not a PR**; a PR must strictly beat every prior value. PR detection runs at completion time only — later result edits don't retroactively mint or revoke PRs (PR XP events are point-in-time awards).
@@ -733,7 +736,7 @@ This makes content sync fully automatic on restart — no manual "import" step, 
   - **Check-in dueness is per-day:** a check-in already answered today (same key + scope + scopeId) is no longer due. Sport-scoped check-ins are due when the athlete has ≥1 instance today in that sport; program-scoped ones when that assignment has an instance today; `on_<tag>_days` additionally requires that instance's day to contain a `<tag>`-tagged exercise.
   - **`autoComputed` values derive from the check-in's frequency tag:** for `on_<tag>_days` check-ins, the computed number is days since the most recent *completed* instance whose day contained a `<tag>`-tagged exercise, substituted into `{...}` label placeholders. With no such completion on record, "7+" is substituted (no record = it's been a while — the safe assumption for a rest-confirmation question). `autoComputed` on an `every_workout` check-in has no tag to derive from and resolves to nothing.
   - **Gates are honored on program-scoped check-ins only** — a sport-wide gate would be ambiguous across concurrent assignments. A tripped gate skips that assignment's *pending* instance today (`skipped` + `skipCheckInKey` + `skippedAt`); an already-completed instance is never overwritten, and the check-in response is saved either way.
-  - **Goal progress** (`GET /api/athletes/:id/goals`): per active assignment, each goal resolves to `kind: "target" | "trend" | "qualitative"`. Target goals report `latestValue` + `progressPercent` (higherIsBetter: `latest/target`; lowerIsBetter: `target/latest`; clamped to 100, null with no entries). Trend goals report the full `MetricEntry` history series. Qualitative goals report the label only.
+  - **Goal progress** (`GET /api/athletes/:id/goals`): per active assignment, each goal resolves to `kind: "target" | "trend" | "qualitative"`. Target goals report `latestValue` + `progressPercent` (higher_is_better: `latest/target`; lower_is_better: `target/latest`; **neutral: closeness from either side, `min/max` of latest vs target** — updated 2026-07-14 with the metric-direction rework; clamped to 100, null with no entries). Trend goals report the full `MetricEntry` history series. Qualitative goals report the label only.
   - **New read endpoint:** `GET /api/athletes/:id/stats` (level, totalXp, xp into level / to next, streak, totals) — the M5 dashboard's data source, exposed with the engine now so it ships tested.
 - **Scheduling/status-machine details pinned during M3 (added 2026-07-14)** — things §3's prose implied but never stated precisely, decided while building `scheduleGenerator` and the workout actions:
   - **Week/date mapping:** `dayKey`s are literal weekdays. Week N of an assignment = the Nth calendar week (Monday-start) counting from the week that contains `startDate`. A mid-week `startDate` materializes only the week-1 days on/after it (you can't be scheduled into the past); every later week is full. Example: a Mon/Tue/Fri program assigned on a Wednesday gets week 1 = Fri only, week 2 = Mon/Tue/Fri, etc.

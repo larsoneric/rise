@@ -1,21 +1,22 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
-import { ColorSchemeScript, MantineProvider } from "@mantine/core";
+import { ColorSchemeScript } from "@mantine/core";
 import App from "./App";
-import { theme } from "./theme";
+import RiseThemeProvider from "./theme/ThemeProvider";
 import "@mantine/core/styles.css";
+import "@mantine/charts/styles.css";
 import "./index.css";
 
-// defaultColorScheme="auto" = prefers-color-scheme, with Mantine persisting a manual
-// override device-locally — matching the resolved mode-selection decision.
+// RiseThemeProvider owns the MantineProvider: per-athlete hue palette + auto
+// color scheme (prefers-color-scheme with a device-local manual override).
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <ColorSchemeScript defaultColorScheme="auto" />
-    <MantineProvider theme={theme} defaultColorScheme="auto">
-      <BrowserRouter>
+    <BrowserRouter>
+      <RiseThemeProvider>
         <App />
-      </BrowserRouter>
-    </MantineProvider>
+      </RiseThemeProvider>
+    </BrowserRouter>
   </StrictMode>,
 );

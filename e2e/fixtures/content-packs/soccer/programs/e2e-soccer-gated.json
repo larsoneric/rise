@@ -1,0 +1,45 @@
+{
+  "slug": "e2e-soccer-gated",
+  "sport": "soccer",
+  "name": "E2E Soccer Gated",
+  "description": "E2E-only soccer program with an every-workout gated check-in.",
+  "durationWeeks": 2,
+  "daysPerWeek": 7,
+  "goals": [],
+  "schedule": [
+    {
+      "week": 1,
+      "days": [
+        { "dayKey": "mon", "title": "Gated Touch (Mon)", "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "cone-dribbling" }] }] },
+        { "dayKey": "tue", "title": "Gated Touch (Tue)", "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "cone-dribbling" }] }] },
+        { "dayKey": "wed", "title": "Gated Touch (Wed)", "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "cone-dribbling" }] }] },
+        { "dayKey": "thu", "title": "Gated Touch (Thu)", "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "cone-dribbling" }] }] },
+        { "dayKey": "fri", "title": "Gated Touch (Fri)", "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "cone-dribbling" }] }] },
+        { "dayKey": "sat", "title": "Gated Touch (Sat)", "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "cone-dribbling" }] }] },
+        { "dayKey": "sun", "title": "Gated Touch (Sun)", "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "cone-dribbling" }] }] }
+      ]
+    },
+    {
+      "week": 2,
+      "days": [
+        { "dayKey": "mon", "title": "Gated Touch (Mon)", "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "cone-dribbling" }] }] },
+        { "dayKey": "tue", "title": "Gated Touch (Tue)", "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "cone-dribbling" }] }] },
+        { "dayKey": "wed", "title": "Gated Touch (Wed)", "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "cone-dribbling" }] }] },
+        { "dayKey": "thu", "title": "Gated Touch (Thu)", "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "cone-dribbling" }] }] },
+        { "dayKey": "fri", "title": "Gated Touch (Fri)", "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "cone-dribbling" }] }] },
+        { "dayKey": "sat", "title": "Gated Touch (Sat)", "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "cone-dribbling" }] }] },
+        { "dayKey": "sun", "title": "Gated Touch (Sun)", "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "cone-dribbling" }] }] }
+      ]
+    }
+  ],
+  "checkIns": [
+    {
+      "key": "e2e_legs_gate",
+      "label": "How heavy are your legs right now?",
+      "scoringType": "scale",
+      "scoringConfig": { "min": 0, "max": 5 },
+      "frequency": "every_workout",
+      "gate": { "failWhen": { "op": ">=", "value": 4 }, "onFail": "skip_workout" }
+    }
+  ]
+}

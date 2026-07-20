@@ -7,24 +7,35 @@ import {
   Modal,
   Select,
   Stack,
-  Switch,
   Table,
   Text,
   Textarea,
   TextInput,
   Title,
 } from "@mantine/core";
-import { api, type Metric, type Sport } from "../api";
+import { api, type Metric, type MetricDirection, type Sport } from "../api";
+
+const DIRECTION_OPTIONS: { value: MetricDirection; label: string }[] = [
+  { value: "higher_is_better", label: "Higher is better" },
+  { value: "lower_is_better", label: "Lower is better" },
+  { value: "neutral", label: "Neutral — just tracked" },
+];
+
+const DIRECTION_BADGE: Record<MetricDirection, { color: string; label: string }> = {
+  higher_is_better: { color: "teal", label: "higher is better" },
+  lower_is_better: { color: "orange", label: "lower is better" },
+  neutral: { color: "gray", label: "tracked" },
+};
 
 interface FormState {
   key: string;
   label: string;
   unit: string;
-  higherIsBetter: boolean;
+  direction: MetricDirection;
   description: string;
 }
 
-const emptyForm: FormState = { key: "", label: "", unit: "", higherIsBetter: true, description: "" };
+const emptyForm: FormState = { key: "", label: "", unit: "", direction: "neutral", description: "" };
 
 export default function MetricsPage() {
   const [sports, setSports] = useState<Sport[]>([]);
@@ -61,7 +72,7 @@ export default function MetricsPage() {
 
   const openEdit = (m: Metric) => {
     setEditing(m);
-    setForm({ key: m.key, label: m.label, unit: m.unit, higherIsBetter: m.higherIsBetter, description: m.description ?? "" });
+    setForm({ key: m.key, label: m.label, unit: m.unit, direction: m.direction, description: m.description ?? "" });
     setError(null);
     setModalOpen(true);
   };
@@ -74,14 +85,14 @@ export default function MetricsPage() {
       ? api.updateMetric(editing.id, {
           label: form.label.trim(),
           unit: form.unit.trim(),
-          higherIsBetter: form.higherIsBetter,
+          direction: form.direction,
           description: form.description.trim() || null,
         })
       : api.createMetric(sportId, {
           key: form.key.trim(),
           label: form.label.trim(),
           unit: form.unit.trim(),
-          higherIsBetter: form.higherIsBetter,
+          direction: form.direction,
           description: form.description.trim() || undefined,
         });
     action
@@ -137,8 +148,8 @@ export default function MetricsPage() {
                   </Table.Td>
                   <Table.Td>{m.unit}</Table.Td>
                   <Table.Td>
-                    <Badge variant="light" color={m.higherIsBetter ? "teal" : "orange"}>
-                      {m.higherIsBetter ? "higher is better" : "lower is better"}
+                    <Badge variant="light" color={DIRECTION_BADGE[m.direction].color}>
+                      {DIRECTION_BADGE[m.direction].label}
                     </Badge>
                   </Table.Td>
                   <Table.Td>
@@ -167,11 +178,13 @@ export default function MetricsPage() {
             />
             <TextInput label="Label" required value={form.label} onChange={(e) => set("label", e.currentTarget.value)} />
             <TextInput label="Unit" required placeholder="mph" value={form.unit} onChange={(e) => set("unit", e.currentTarget.value)} />
-            <Switch
-              label="Higher is better"
-              description="Off for times — a sprint PR is the lowest value"
-              checked={form.higherIsBetter}
-              onChange={(e) => set("higherIsBetter", e.currentTarget.checked)}
+            <Select
+              label="Direction"
+              description='"Neutral" for tracked-only metrics like height and weight — no better or worse'
+              data={DIRECTION_OPTIONS}
+              value={form.direction}
+              onChange={(v) => set("direction", (v as MetricDirection) ?? "neutral")}
+              allowDeselect={false}
             />
             <Textarea label="Description (optional)" autosize minRows={2} value={form.description} onChange={(e) => set("description", e.currentTarget.value)} />
             {error && (

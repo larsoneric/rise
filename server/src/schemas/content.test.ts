@@ -189,19 +189,41 @@ describe("sportSchema", () => {
 });
 
 describe("metricCatalogSchema", () => {
-  it("accepts the baseball metrics example", () => {
+  it("accepts all three directions, incl. neutral for height/weight-style metrics", () => {
     const r = metricCatalogSchema.safeParse({
       sport: "baseball",
       metrics: [
-        { key: "pitch_velocity", label: "Pitch Velocity", unit: "mph", higherIsBetter: true },
-        { key: "sixty_yard_dash", label: "60-Yard Dash", unit: "seconds", higherIsBetter: false },
+        { key: "pitch_velocity", label: "Pitch Velocity", unit: "mph", direction: "higher_is_better" },
+        { key: "sixty_yard_dash", label: "60-Yard Dash", unit: "seconds", direction: "lower_is_better" },
+        { key: "weight", label: "Weight", unit: "lb", direction: "neutral" },
       ],
     });
     expect(r.success).toBe(true);
   });
 
+  it("rejects a missing or unknown direction (and the retired higherIsBetter field)", () => {
+    expect(
+      metricCatalogSchema.safeParse({
+        sport: "baseball",
+        metrics: [{ key: "weight", label: "Weight", unit: "lb" }],
+      }).success,
+    ).toBe(false);
+    expect(
+      metricCatalogSchema.safeParse({
+        sport: "baseball",
+        metrics: [{ key: "weight", label: "Weight", unit: "lb", direction: "sideways" }],
+      }).success,
+    ).toBe(false);
+    expect(
+      metricCatalogSchema.safeParse({
+        sport: "baseball",
+        metrics: [{ key: "weight", label: "Weight", unit: "lb", higherIsBetter: true }],
+      }).success,
+    ).toBe(false);
+  });
+
   it("rejects duplicate metric keys", () => {
-    const m = { key: "weight", label: "Weight", unit: "lb", higherIsBetter: true };
+    const m = { key: "weight", label: "Weight", unit: "lb", direction: "neutral" };
     expect(metricCatalogSchema.safeParse({ sport: "baseball", metrics: [m, m] }).success).toBe(false);
   });
 });

@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "e2e-soccer-sprint",
+    "sport": "soccer",
+    "name": "E2E Shuttle Sprint",
+    "description": "E2E-only: timed shuttle sprint.",
+    "instructions": "Sprint the shuttle, log your time.",
+    "scoringType": "measurement",
+    "scoringConfig": { "unit": "seconds", "direction": "lower_is_better" },
+    "xpValue": 15
+  },
+  {
+    "slug": "e2e-soccer-stretch",
+    "sport": "soccer",
+    "name": "E2E Stretch Circuit",
+    "description": "E2E-only: leg stretch circuit.",
+    "instructions": "Run the stretch circuit.",
+    "scoringType": "boolean",
+    "scoringConfig": { "passLabel": "Done", "failLabel": "Skipped it" },
+    "xpValue": 5
+  },
+  {
+    "slug": "e2e-soccer-touch-rating",
+    "sport": "soccer",
+    "name": "E2E Touch Rating",
+    "description": "E2E-only: rate your first touch today.",
+    "instructions": "Rate your touch quality 1-5.",
+    "scoringType": "scale",
+    "scoringConfig": { "min": 1, "max": 5 },
+    "xpValue": 5
+  }
+]

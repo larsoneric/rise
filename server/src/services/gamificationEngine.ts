@@ -403,11 +403,13 @@ export async function applyCompletionGamification(args: {
 
 // -------------------------------------------------------------- goal progress
 
+export type MetricInfo = { key: string; label: string; unit: string; direction: string };
+
 export interface GoalProgress {
   key: string;
   label: string;
   kind: "target" | "trend" | "qualitative";
-  metric?: { key: string; label: string; unit: string; higherIsBetter: boolean };
+  metric?: MetricInfo;
   targetValue?: number;
   latestValue?: number | null;
   progressPercent?: number | null;
@@ -417,13 +419,13 @@ export interface GoalProgress {
 /** Three-way goal branching per §4: target -> progress bar data, trend -> history series, qualitative -> label only. */
 export function goalProgressFor(
   goal: { key: string; label: string; metricKey?: string; targetValue?: number },
-  metric: { key: string; label: string; unit: string; higherIsBetter: boolean } | null,
+  metric: MetricInfo | null,
   entries: { value: number; recordedAt: Date }[],
 ): GoalProgress {
   if (!goal.metricKey) {
     return { key: goal.key, label: goal.label, kind: "qualitative" };
   }
-  const metricInfo = metric ?? { key: goal.metricKey, label: goal.metricKey, unit: "", higherIsBetter: true };
+  const metricInfo = metric ?? { key: goal.metricKey, label: goal.metricKey, unit: "", direction: "neutral" };
   const sorted = [...entries].sort((a, b) => a.recordedAt.getTime() - b.recordedAt.getTime());
   const latest = sorted.length > 0 ? sorted[sorted.length - 1].value : null;
 
@@ -433,7 +435,14 @@ export function goalProgressFor(
 
   let progressPercent: number | null = null;
   if (latest !== null) {
-    const ratio = metricInfo.higherIsBetter ? latest / goal.targetValue : goal.targetValue / latest;
+    // higher_is_better: latest/target; lower_is_better: target/latest;
+    // neutral: closeness from either side (100 exactly at target) — resolved decision 2026-07-14
+    const ratio =
+      metricInfo.direction === "higher_is_better"
+        ? latest / goal.targetValue
+        : metricInfo.direction === "lower_is_better"
+          ? goal.targetValue / latest
+          : Math.min(latest, goal.targetValue) / Math.max(latest, goal.targetValue);
     progressPercent = Math.max(0, Math.min(100, Math.round(ratio * 100)));
   }
   return {
@@ -487,7 +496,7 @@ export async function goalProgressForAthlete(athleteId: string): Promise<Assignm
         const metric = g.metricKey ? (metricByKey.get(g.metricKey) ?? null) : null;
         return goalProgressFor(
           g,
-          metric ? { key: metric.key, label: metric.label, unit: metric.unit, higherIsBetter: metric.higherIsBetter } : null,
+          metric ? { key: metric.key, label: metric.label, unit: metric.unit, direction: metric.direction } : null,
           metric ? (entriesByMetricId.get(metric.id) ?? []) : [],
         );
       }),

@@ -16,7 +16,8 @@ import {
   TextInput,
   Title,
 } from "@mantine/core";
-import { api, type ResolvedExercise, type SubmittedResult, type WorkoutDetail } from "../api";
+import { api, type DueCheckIn, type ResolvedExercise, type SubmittedResult, type WorkoutDetail } from "../api";
+import { useRiseTheme } from "../theme/ThemeProvider";
 
 type ValueState = Record<string, Record<string, unknown>>;
 type NotesState = Record<string, string>;
@@ -24,8 +25,10 @@ type NotesState = Record<string, string>;
 /** The workout runner: one input widget per exercise, chosen by scoringType (§4). */
 export default function TodayWorkoutPage() {
   const { instanceId } = useParams<{ instanceId: string }>();
+  const { athleteId } = useRiseTheme();
   const navigate = useNavigate();
   const [detail, setDetail] = useState<WorkoutDetail | null>(null);
+  const [gatedCheckIns, setGatedCheckIns] = useState<DueCheckIn[]>([]);
   const [values, setValues] = useState<ValueState>({});
   const [notes, setNotes] = useState<NotesState>({});
   const [error, setError] = useState<string | null>(null);
@@ -33,6 +36,14 @@ export default function TodayWorkoutPage() {
 
   useEffect(() => {
     if (!instanceId) return;
+    // Gate guard for deep links: if this assignment still has an unanswered gated
+    // check-in, the exercises stay hidden — the gate decides first, always.
+    if (athleteId) {
+      api
+        .getDueCheckIns(athleteId)
+        .then((due) => setGatedCheckIns(due.filter((c) => c.hasGate && c.scope === "program")))
+        .catch(() => setGatedCheckIns([]));
+    }
     api
       .getWorkoutInstance(instanceId)
       .then((d) => {
@@ -102,7 +113,11 @@ export default function TodayWorkoutPage() {
     }));
     api
       .completeWorkout(detail.id, exerciseResults)
-      .then((r) => navigate(`/workout/${detail.id}/complete`, { state: { xpEarned: r.xpEarned, title: detail.title } }))
+      .then((r) =>
+        navigate(`/workout/${detail.id}/complete`, {
+          state: { ...r, title: detail.title },
+        }),
+      )
       .catch((e: Error) => {
         setError(e.message);
         setSubmitting(false);
@@ -110,6 +125,30 @@ export default function TodayWorkoutPage() {
   };
 
   const alreadyDone = detail.status === "completed";
+  const blockingGate = gatedCheckIns.find((c) => c.scopeId === detail.assignmentId);
+  if (blockingGate && !alreadyDone) {
+    return (
+      <Container size="xs" py="lg">
+        <Stack gap="md">
+          <Title order={1} fz="xl">
+            {detail.title}
+          </Title>
+          <Card padding="xl" radius="lg" withBorder ta="center">
+            <Text fz={40}>🩺</Text>
+            <Text fw={600} mb={4}>
+              Check in before you train
+            </Text>
+            <Text c="dimmed" mb="md">
+              "{blockingGate.label}" decides whether today's a go — answer it on the home screen first.
+            </Text>
+            <Button component="a" href="/">
+              Go to check-in
+            </Button>
+          </Card>
+        </Stack>
+      </Container>
+    );
+  }
 
   return (
     <Container size="xs" py="lg">

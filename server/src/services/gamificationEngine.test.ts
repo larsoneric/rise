@@ -291,8 +291,9 @@ describe("calculateCheckinStreakFromDays", () => {
 // -------------------------------------------------------- goal progress
 
 describe("goalProgressFor — three-way branching per §4", () => {
-  const velocity = { key: "pitch_velocity", label: "Pitch Velocity", unit: "mph", higherIsBetter: true };
-  const sprint = { key: "sixty_yard_dash", label: "60-Yard Dash", unit: "seconds", higherIsBetter: false };
+  const velocity = { key: "pitch_velocity", label: "Pitch Velocity", unit: "mph", direction: "higher_is_better" };
+  const sprint = { key: "sixty_yard_dash", label: "60-Yard Dash", unit: "seconds", direction: "lower_is_better" };
+  const weight = { key: "weight", label: "Weight", unit: "lb", direction: "neutral" };
   const at = (value: number, day: number) => ({ value, recordedAt: new Date(Date.UTC(2026, 6, day)) });
 
   it("metricKey + targetValue -> target kind with progress percent (higher is better)", () => {
@@ -320,6 +321,17 @@ describe("goalProgressFor — three-way branching per §4", () => {
       [at(8.3, 6)],
     );
     expect(met.progressPercent).toBe(100); // clamped
+  });
+
+  it("neutral target math: closeness from EITHER side, 100 exactly at target", () => {
+    const below = goalProgressFor({ key: "w", label: "Game weight", metricKey: "weight", targetValue: 100 }, weight, [at(90, 5)]);
+    expect(below.progressPercent).toBe(90); // 90/100
+
+    const above = goalProgressFor({ key: "w", label: "Game weight", metricKey: "weight", targetValue: 100 }, weight, [at(110, 5)]);
+    expect(above.progressPercent).toBe(91); // 100/110 — overshooting isn't "more than done"
+
+    const exact = goalProgressFor({ key: "w", label: "Game weight", metricKey: "weight", targetValue: 100 }, weight, [at(100, 5)]);
+    expect(exact.progressPercent).toBe(100);
   });
 
   it("metricKey only -> trend kind with the full history series, chronological", () => {

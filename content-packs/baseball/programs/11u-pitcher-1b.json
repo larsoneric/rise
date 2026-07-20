@@ -19,6 +19,11 @@
       "targetValue": 65
     },
     {
+      "key": "growth",
+      "label": "Healthy growth",
+      "metricKey": "weight"
+    },
+    {
       "key": "pitching_mechanics",
       "label": "Better pitching mechanics"
     },

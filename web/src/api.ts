@@ -42,13 +42,15 @@ export interface ExercisePayload {
   metricKeys?: string[];
 }
 
+export type MetricDirection = "higher_is_better" | "lower_is_better" | "neutral";
+
 export interface Metric {
   id: string;
   sportId: string;
   key: string;
   label: string;
   unit: string;
-  higherIsBetter: boolean;
+  direction: MetricDirection;
   description: string | null;
 }
 
@@ -154,6 +156,108 @@ export interface SubmittedResult {
   notes?: string;
 }
 
+export interface ColorTheme {
+  id: string;
+  displayName: string;
+  baseColor: string;
+  accentColor?: string;
+}
+
+export interface SportTheme {
+  id: string;
+  displayName: string;
+  terminology: Record<string, string>;
+  iconSetKey: string;
+}
+
+export interface LevelInfo {
+  level: number;
+  totalXp: number;
+  levelFloor: number;
+  nextLevelXp: number | null;
+  xpIntoLevel: number;
+  xpToNextLevel: number | null;
+}
+
+export interface AthleteStats {
+  streak: number;
+  totalCompleted: number;
+  prCount: number;
+  level: number;
+  totalXp: number;
+  checkinStreak: number;
+  scoringTypesLogged: string[];
+  programCompleted: boolean;
+  completedAfterMissed: boolean;
+  levelInfo: LevelInfo;
+}
+
+export interface AchievementBadge {
+  id: string;
+  name: string;
+  description: string;
+  iconKey: string;
+  earned: boolean;
+  earnedAt: string | null;
+}
+
+export interface GoalProgress {
+  key: string;
+  label: string;
+  kind: "target" | "trend" | "qualitative";
+  metric?: { key: string; label: string; unit: string; direction: MetricDirection };
+  targetValue?: number;
+  latestValue?: number | null;
+  progressPercent?: number | null;
+  history?: { value: number; recordedAt: string }[];
+}
+
+export interface AssignmentGoals {
+  assignmentId: string;
+  program: { slug: string; version: number; name: string; sportId: string };
+  goals: GoalProgress[];
+}
+
+export interface DueCheckIn {
+  key: string;
+  label: string;
+  scoringType: "scale" | "boolean" | "measurement";
+  scoringConfig: Record<string, unknown>;
+  frequency: string;
+  scope: "sport" | "program";
+  scopeId: string;
+  programName: string | null;
+  hasGate: boolean;
+  autoComputed: { key: string; value: number | null; display: string } | null;
+}
+
+export interface CheckInSubmitResponse {
+  responseId: string;
+  gate: { evaluated: boolean; failed: boolean; skippedInstanceId: string | null };
+  newAchievements: { id: string; name: string; description: string; iconKey: string }[];
+}
+
+export interface SubscriptionRow {
+  metricId: string;
+  sportId: string;
+  key: string;
+  label: string;
+  unit: string;
+  direction: MetricDirection;
+  subscribed: boolean;
+}
+
+export interface AthleteMetric {
+  metricId: string;
+  sportId: string;
+  key: string;
+  label: string;
+  unit: string;
+  direction: MetricDirection;
+  description: string | null;
+  entries: { id: string; value: number; recordedAt: string }[];
+}
+
 async function request<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(url, {
     // Fastify 400s on an empty body with a JSON content-type, so only set it when sending one
@@ -188,9 +292,9 @@ export const api = {
     request<Exercise>(`/api/exercises/${id}`, { method: "PATCH", body: JSON.stringify(data) }),
 
   getMetrics: (sportId: string) => request<Metric[]>(`/api/sports/${encodeURIComponent(sportId)}/metrics`),
-  createMetric: (sportId: string, data: { key: string; label: string; unit: string; higherIsBetter: boolean; description?: string }) =>
+  createMetric: (sportId: string, data: { key: string; label: string; unit: string; direction: MetricDirection; description?: string }) =>
     request<Metric>(`/api/sports/${encodeURIComponent(sportId)}/metrics`, { method: "POST", body: JSON.stringify(data) }),
-  updateMetric: (id: string, data: { label?: string; unit?: string; higherIsBetter?: boolean; description?: string | null }) =>
+  updateMetric: (id: string, data: { label?: string; unit?: string; direction?: MetricDirection; description?: string | null }) =>
     request<Metric>(`/api/metrics/${id}`, { method: "PATCH", body: JSON.stringify(data) }),
 
   getPrograms: () => request<ProgramSummary[]>("/api/programs"),
@@ -216,4 +320,86 @@ export const api = {
     request<{ status: string; scheduledDate: string }>(`/api/workout-instances/${id}/reschedule`, { method: "POST" }),
   getHistory: (athleteId: string) =>
     request<{ date: string; entries: HistoryEntry[] }>(`/api/athletes/${athleteId}/history`),
+
+  getAthlete: (id: string) => request<Athlete>(`/api/athletes/${id}`),
+  updateAthlete: (id: string, data: { name?: string; avatarColor?: string; preferences?: Record<string, unknown> }) =>
+    request<Athlete>(`/api/athletes/${id}`, { method: "PATCH", body: JSON.stringify(data) }),
+
+  getStats: (athleteId: string) => request<AthleteStats>(`/api/athletes/${athleteId}/stats`),
+  getAchievements: (athleteId: string) => request<AchievementBadge[]>(`/api/athletes/${athleteId}/achievements`),
+  getGoals: (athleteId: string) => request<AssignmentGoals[]>(`/api/athletes/${athleteId}/goals`),
+
+  getDueCheckIns: (athleteId: string) => request<DueCheckIn[]>(`/api/athletes/${athleteId}/check-ins/due`),
+  submitCheckIn: (athleteId: string, data: { checkInKey: string; scope: string; scopeId: string; value: Record<string, unknown> }) =>
+    request<CheckInSubmitResponse>(`/api/athletes/${athleteId}/check-ins`, { method: "POST", body: JSON.stringify(data) }),
+
+  getSubscriptions: (athleteId: string) => request<SubscriptionRow[]>(`/api/athletes/${athleteId}/metric-subscriptions`),
+  toggleSubscription: (athleteId: string, metricId: string, subscribed: boolean) =>
+    request<{ metricId: string; subscribed: boolean }>(`/api/athletes/${athleteId}/metric-subscriptions`, {
+      method: "POST",
+      body: JSON.stringify({ metricId, subscribed }),
+    }),
+  getAthleteMetrics: (athleteId: string) => request<AthleteMetric[]>(`/api/athletes/${athleteId}/metrics`),
+  logMetricEntry: (athleteId: string, metricKey: string, value: number) =>
+    request<{ id: string; value: number; recordedAt: string }>(`/api/athletes/${athleteId}/metrics/entries`, {
+      method: "POST",
+      body: JSON.stringify({ metricKey, value }),
+    }),
+
+  getColorThemes: () => request<ColorTheme[]>("/api/themes/color"),
+  getSportThemes: () => request<SportTheme[]>("/api/themes/sport"),
+  saveTheme: (type: "sport" | "color", theme: ColorTheme | SportTheme) =>
+    request<ColorTheme | SportTheme>(`/api/themes/${type}`, { method: "POST", body: JSON.stringify(theme) }),
+
+  getCompletionReport: () => request<CompletionReportRow[]>("/api/reports/completion"),
+  getMetricsSummaryReport: () => request<MetricsSummaryRow[]>("/api/reports/metrics-summary"),
+  getTodayReport: () => request<TodayReport>("/api/reports/today"),
 };
+
+export interface CompletionReportRow {
+  athlete: { id: string; name: string };
+  streak: number;
+  assignments: {
+    assignmentId: string;
+    status: string;
+    startDate: string;
+    program: { slug: string; version: number; name: string; sportId: string };
+    counts: { pending: number; completed: number; missed: number; excused: number; skipped: number; total: number };
+    completionPercent: number;
+    excusedDays: number;
+    skippedDays: number;
+    editedResults: number;
+    totalEdits: number;
+  }[];
+}
+
+export interface MetricsSummaryRow {
+  athlete: { id: string; name: string };
+  metrics: {
+    key: string;
+    label: string;
+    unit: string;
+    direction: MetricDirection;
+    entryCount: number;
+    latest: { value: number; recordedAt: string } | null;
+    best: number | null;
+    change: number | null;
+  }[];
+}
+
+export interface TodayReport {
+  date: string;
+  athletes: {
+    athlete: { id: string; name: string };
+    restDay: boolean;
+    completed: number;
+    total: number;
+    workouts: {
+      instanceId: string;
+      program: { slug: string; name: string };
+      title: string;
+      status: string;
+      skipCheckInKey: string | null;
+    }[];
+  }[];
+}

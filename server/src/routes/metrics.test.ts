@@ -25,7 +25,7 @@ afterAll(async () => {
 });
 
 describe("metrics API", () => {
-  const velocity = { key: "pitch_velocity", label: "Pitch Velocity", unit: "mph", higherIsBetter: true };
+  const velocity = { key: "pitch_velocity", label: "Pitch Velocity", unit: "mph", direction: "higher_is_better" };
 
   it("creates and lists metrics per sport", async () => {
     const created = await app.inject({
@@ -38,10 +38,29 @@ describe("metrics API", () => {
 
     const res = await app.inject({ method: "GET", url: "/api/sports/baseball/metrics" });
     expect(res.json()).toHaveLength(1);
-    expect(res.json()[0]).toMatchObject({ sportId: "baseball", key: "pitch_velocity", higherIsBetter: true });
+    expect(res.json()[0]).toMatchObject({ sportId: "baseball", key: "pitch_velocity", direction: "higher_is_better" });
 
     const other = await app.inject({ method: "GET", url: "/api/sports/soccer/metrics" });
     expect(other.json()).toEqual([]);
+  });
+
+  it("accepts neutral metrics and rejects unknown directions", async () => {
+    const neutral = await app.inject({
+      method: "POST",
+      url: "/api/sports/baseball/metrics",
+      headers: { cookie },
+      payload: { key: "height", label: "Height", unit: "in", direction: "neutral" },
+    });
+    expect(neutral.statusCode).toBe(201);
+    expect(neutral.json().direction).toBe("neutral");
+
+    const bad = await app.inject({
+      method: "POST",
+      url: "/api/sports/baseball/metrics",
+      headers: { cookie },
+      payload: { key: "vibe", label: "Vibe", unit: "vibes", direction: "sideways" },
+    });
+    expect(bad.statusCode).toBe(400);
   });
 
   it("409s on duplicate (sport, key)", async () => {
@@ -67,10 +86,10 @@ describe("metrics API", () => {
       method: "PATCH",
       url: `/api/metrics/${id}`,
       headers: { cookie },
-      payload: { label: "Fastball Velo", higherIsBetter: false },
+      payload: { label: "Fastball Velo", direction: "neutral" },
     });
     expect(res.statusCode).toBe(200);
-    expect(res.json()).toMatchObject({ key: "pitch_velocity", label: "Fastball Velo", higherIsBetter: false });
+    expect(res.json()).toMatchObject({ key: "pitch_velocity", label: "Fastball Velo", direction: "neutral" });
 
     const bad = await app.inject({ method: "PATCH", url: `/api/metrics/${id}`, headers: { cookie }, payload: { key: "nope" } });
     expect(bad.statusCode).toBe(400);

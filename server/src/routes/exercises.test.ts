@@ -32,7 +32,7 @@ beforeEach(async () => {
   await prisma.exercise.deleteMany();
   await prisma.metric.deleteMany();
   await prisma.metric.create({
-    data: { sportId: "baseball", key: "agility_score", label: "Agility", unit: "points", higherIsBetter: true },
+    data: { sportId: "baseball", key: "agility_score", label: "Agility", unit: "points", direction: "higher_is_better" },
   });
 });
 

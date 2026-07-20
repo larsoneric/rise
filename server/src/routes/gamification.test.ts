@@ -139,7 +139,7 @@ beforeAll(async () => {
     })),
   });
   await prisma.metric.create({
-    data: { sportId: "testball", key: "lap_time", label: "Lap Time", unit: "seconds", higherIsBetter: false },
+    data: { sportId: "testball", key: "lap_time", label: "Lap Time", unit: "seconds", direction: "lower_is_better" },
   });
   clearProgramCache();
   await importProgram(program, { dataPath: dataDir });

@@ -1,35 +1,30 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Badge, Button, Card, Group, Loader, Stack, Text, Title } from "@mantine/core";
+import { Badge, Button, Card, Group, Stack, Text, Title } from "@mantine/core";
 import { api, type TodayResponse, type TodayWorkout } from "../api";
+import { useRiseTheme } from "../theme/ThemeProvider";
 
 /**
- * Child Home today-section (M3): one card per WorkoutInstance scheduled today
- * across all active assignments, or the distinct rest-day state. The full
- * dashboard (XP bar, streak, achievements) lands in M5.
+ * Today's training cards: one per WorkoutInstance scheduled today across all
+ * active assignments (any status), or the distinct rest-day state. A workout
+ * whose assignment still has an unanswered GATED check-in is blocked until
+ * it's answered — the gate decides before the exercises are ever shown.
  */
-export default function TodaySection({ athleteId }: { athleteId: string }) {
-  const [today, setToday] = useState<TodayResponse | null>(null);
-  const [error, setError] = useState<string | null>(null);
-
-  const refresh = () => {
-    api.getToday(athleteId).then(setToday).catch((e: Error) => setError(e.message));
-  };
-  useEffect(refresh, [athleteId]);
-
-  if (error) return <Text c="red">Couldn't load today's plan: {error}</Text>;
-  if (!today) return <Loader mx="auto" />;
-
+export default function TodaySection({
+  today,
+  blockedAssignments,
+  onChanged,
+}: {
+  today: TodayResponse;
+  blockedAssignments: Set<string>;
+  onChanged: () => void;
+}) {
+  const { t } = useRiseTheme();
   return (
     <Stack gap="sm">
-      <Group justify="space-between">
-        <Title order={2} fz="lg">
-          Today
-        </Title>
-        <Button component={Link} to="/history" variant="subtle" size="compact-sm">
-          History
-        </Button>
-      </Group>
+      <Title order={2} fz="lg">
+        Today
+      </Title>
 
       {today.restDay ? (
         <Card padding="xl" radius="lg" withBorder ta="center">
@@ -37,16 +32,27 @@ export default function TodaySection({ athleteId }: { athleteId: string }) {
           <Title order={3} fz="lg" mb={4}>
             Rest day
           </Title>
-          <Text c="dimmed">Recover up! Your next training session will be here when it's time.</Text>
+          <Text c="dimmed">Recover up! Your next {t("workout").toLowerCase()} will be here when it's time.</Text>
         </Card>
       ) : (
-        today.workouts.map((w) => <WorkoutCard key={w.id} workout={w} onChanged={refresh} />)
+        today.workouts.map((w) => (
+          <WorkoutCard key={w.id} workout={w} blocked={blockedAssignments.has(w.assignmentId)} onChanged={onChanged} />
+        ))
       )}
     </Stack>
   );
 }
 
-function WorkoutCard({ workout: w, onChanged }: { workout: TodayWorkout; onChanged: () => void }) {
+function WorkoutCard({
+  workout: w,
+  blocked,
+  onChanged,
+}: {
+  workout: TodayWorkout;
+  blocked: boolean;
+  onChanged: () => void;
+}) {
+  const { iconForSport } = useRiseTheme();
   const [error, setError] = useState<string | null>(null);
   const pending = w.status === "pending";
 
@@ -61,7 +67,7 @@ function WorkoutCard({ workout: w, onChanged }: { workout: TodayWorkout; onChang
         <div>
           <Text fw={700}>{w.title}</Text>
           <Text c="dimmed" fz="sm">
-            {w.program.name} · week {w.weekNumber}
+            {iconForSport(w.program.sportId)} {w.program.name} · week {w.weekNumber}
           </Text>
           <Group gap="xs" mt={4}>
             {w.estimatedMinutes && <Badge variant="light">~{w.estimatedMinutes} min</Badge>}
@@ -80,15 +86,20 @@ function WorkoutCard({ workout: w, onChanged }: { workout: TodayWorkout; onChang
 
       {pending && (
         <Group mt="md" gap="sm">
-          <Button component={Link} to={`/workout/${w.id}`}>
+          <Button component={Link} to={`/workout/${w.id}`} disabled={blocked}>
             Start
           </Button>
-          {w.canMoveToTomorrow && (
+          {w.canMoveToTomorrow && !blocked && (
             <Button variant="default" onClick={moveToTomorrow}>
               Move to tomorrow
             </Button>
           )}
         </Group>
+      )}
+      {pending && blocked && (
+        <Text mt="xs" fz="sm" c="orange">
+          ⬆️ Answer your check-in first — it decides whether today's a go.
+        </Text>
       )}
       {w.status === "completed" && w.result && (
         <Text mt="sm" c="teal" fw={600}>
@@ -97,7 +108,8 @@ function WorkoutCard({ workout: w, onChanged }: { workout: TodayWorkout; onChang
       )}
       {w.status === "skipped" && (
         <Text mt="sm" c="orange">
-          Skipped today for a good reason ({w.skipCheckInKey}) — rest that arm.
+          Skipped today for a good reason ({(w.skipCheckInKey ?? "check-in").replaceAll("_", " ")}) — recovery is
+          training too.
         </Text>
       )}
       {error && (

@@ -1,0 +1,36 @@
+{
+  "slug": "e2e-all-types",
+  "sport": "baseball",
+  "name": "E2E All Five Types",
+  "description": "E2E-only program: every day exercises all five scoring types using real library exercises.",
+  "durationWeeks": 2,
+  "daysPerWeek": 7,
+  "goals": [],
+  "schedule": [
+    {
+      "week": 1,
+      "days": [
+        { "dayKey": "mon", "title": "All Five (Mon)", "estimatedMinutes": 15, "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "sixty-yard-dash" }, { "exerciseSlug": "wall-scoops", "sets": 3, "reps": 8 }, { "exerciseSlug": "catch-play" }, { "exerciseSlug": "hip-mobility-flow" }, { "exerciseSlug": "mechanics-self-check" }] }] },
+        { "dayKey": "tue", "title": "All Five (Tue)", "estimatedMinutes": 15, "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "sixty-yard-dash" }, { "exerciseSlug": "wall-scoops", "sets": 3, "reps": 8 }, { "exerciseSlug": "catch-play" }, { "exerciseSlug": "hip-mobility-flow" }, { "exerciseSlug": "mechanics-self-check" }] }] },
+        { "dayKey": "wed", "title": "All Five (Wed)", "estimatedMinutes": 15, "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "sixty-yard-dash" }, { "exerciseSlug": "wall-scoops", "sets": 3, "reps": 8 }, { "exerciseSlug": "catch-play" }, { "exerciseSlug": "hip-mobility-flow" }, { "exerciseSlug": "mechanics-self-check" }] }] },
+        { "dayKey": "thu", "title": "All Five (Thu)", "estimatedMinutes": 15, "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "sixty-yard-dash" }, { "exerciseSlug": "wall-scoops", "sets": 3, "reps": 8 }, { "exerciseSlug": "catch-play" }, { "exerciseSlug": "hip-mobility-flow" }, { "exerciseSlug": "mechanics-self-check" }] }] },
+        { "dayKey": "fri", "title": "All Five (Fri)", "estimatedMinutes": 15, "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "sixty-yard-dash" }, { "exerciseSlug": "wall-scoops", "sets": 3, "reps": 8 }, { "exerciseSlug": "catch-play" }, { "exerciseSlug": "hip-mobility-flow" }, { "exerciseSlug": "mechanics-self-check" }] }] },
+        { "dayKey": "sat", "title": "All Five (Sat)", "estimatedMinutes": 15, "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "sixty-yard-dash" }, { "exerciseSlug": "wall-scoops", "sets": 3, "reps": 8 }, { "exerciseSlug": "catch-play" }, { "exerciseSlug": "hip-mobility-flow" }, { "exerciseSlug": "mechanics-self-check" }] }] },
+        { "dayKey": "sun", "title": "All Five (Sun)", "estimatedMinutes": 15, "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "sixty-yard-dash" }, { "exerciseSlug": "wall-scoops", "sets": 3, "reps": 8 }, { "exerciseSlug": "catch-play" }, { "exerciseSlug": "hip-mobility-flow" }, { "exerciseSlug": "mechanics-self-check" }] }] }
+      ]
+    },
+    {
+      "week": 2,
+      "days": [
+        { "dayKey": "mon", "title": "All Five (Mon)", "estimatedMinutes": 15, "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "sixty-yard-dash" }, { "exerciseSlug": "wall-scoops", "sets": 3, "reps": 8 }, { "exerciseSlug": "catch-play" }, { "exerciseSlug": "hip-mobility-flow" }, { "exerciseSlug": "mechanics-self-check" }] }] },
+        { "dayKey": "tue", "title": "All Five (Tue)", "estimatedMinutes": 15, "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "sixty-yard-dash" }, { "exerciseSlug": "wall-scoops", "sets": 3, "reps": 8 }, { "exerciseSlug": "catch-play" }, { "exerciseSlug": "hip-mobility-flow" }, { "exerciseSlug": "mechanics-self-check" }] }] },
+        { "dayKey": "wed", "title": "All Five (Wed)", "estimatedMinutes": 15, "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "sixty-yard-dash" }, { "exerciseSlug": "wall-scoops", "sets": 3, "reps": 8 }, { "exerciseSlug": "catch-play" }, { "exerciseSlug": "hip-mobility-flow" }, { "exerciseSlug": "mechanics-self-check" }] }] },
+        { "dayKey": "thu", "title": "All Five (Thu)", "estimatedMinutes": 15, "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "sixty-yard-dash" }, { "exerciseSlug": "wall-scoops", "sets": 3, "reps": 8 }, { "exerciseSlug": "catch-play" }, { "exerciseSlug": "hip-mobility-flow" }, { "exerciseSlug": "mechanics-self-check" }] }] },
+        { "dayKey": "fri", "title": "All Five (Fri)", "estimatedMinutes": 15, "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "sixty-yard-dash" }, { "exerciseSlug": "wall-scoops", "sets": 3, "reps": 8 }, { "exerciseSlug": "catch-play" }, { "exerciseSlug": "hip-mobility-flow" }, { "exerciseSlug": "mechanics-self-check" }] }] },
+        { "dayKey": "sat", "title": "All Five (Sat)", "estimatedMinutes": 15, "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "sixty-yard-dash" }, { "exerciseSlug": "wall-scoops", "sets": 3, "reps": 8 }, { "exerciseSlug": "catch-play" }, { "exerciseSlug": "hip-mobility-flow" }, { "exerciseSlug": "mechanics-self-check" }] }] },
+        { "dayKey": "sun", "title": "All Five (Sun)", "estimatedMinutes": 15, "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "sixty-yard-dash" }, { "exerciseSlug": "wall-scoops", "sets": 3, "reps": 8 }, { "exerciseSlug": "catch-play" }, { "exerciseSlug": "hip-mobility-flow" }, { "exerciseSlug": "mechanics-self-check" }] }] }
+      ]
+    }
+  ],
+  "checkIns": []
+}

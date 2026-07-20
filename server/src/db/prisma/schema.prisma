@@ -105,13 +105,13 @@ model ExerciseMetric {
 
 // Metric catalog — per sport, seeded from content-pack JSON like Exercises
 model Metric {
-  id             String  @id @default(cuid())
-  sportId        String // "baseball"
-  key            String // "pitch_velocity"
-  label          String // "Pitch Velocity"
-  unit           String // "mph"
-  higherIsBetter Boolean @default(true) // false for e.g. sprint time
-  description    String?
+  id          String  @id @default(cuid())
+  sportId     String // "baseball"
+  key         String // "pitch_velocity"
+  label       String // "Pitch Velocity"
+  unit        String // "mph"
+  direction   String  @default("neutral") // "higher_is_better" | "lower_is_better" | "neutral" — see §4
+  description String?
 
   entries       MetricEntry[]
   exerciseLinks ExerciseMetric[]

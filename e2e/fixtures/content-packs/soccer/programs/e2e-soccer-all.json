@@ -1,0 +1,36 @@
+{
+  "slug": "e2e-soccer-all",
+  "sport": "soccer",
+  "name": "E2E Soccer All Five",
+  "description": "E2E-only soccer program: every day exercises all five scoring types.",
+  "durationWeeks": 2,
+  "daysPerWeek": 7,
+  "goals": [],
+  "schedule": [
+    {
+      "week": 1,
+      "days": [
+        { "dayKey": "mon", "title": "Soccer All Five (Mon)", "estimatedMinutes": 15, "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "e2e-soccer-sprint" }, { "exerciseSlug": "cone-dribbling", "sets": 3, "reps": 6 }, { "exerciseSlug": "shooting-accuracy" }, { "exerciseSlug": "e2e-soccer-stretch" }, { "exerciseSlug": "e2e-soccer-touch-rating" }] }] },
+        { "dayKey": "tue", "title": "Soccer All Five (Tue)", "estimatedMinutes": 15, "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "e2e-soccer-sprint" }, { "exerciseSlug": "cone-dribbling", "sets": 3, "reps": 6 }, { "exerciseSlug": "shooting-accuracy" }, { "exerciseSlug": "e2e-soccer-stretch" }, { "exerciseSlug": "e2e-soccer-touch-rating" }] }] },
+        { "dayKey": "wed", "title": "Soccer All Five (Wed)", "estimatedMinutes": 15, "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "e2e-soccer-sprint" }, { "exerciseSlug": "cone-dribbling", "sets": 3, "reps": 6 }, { "exerciseSlug": "shooting-accuracy" }, { "exerciseSlug": "e2e-soccer-stretch" }, { "exerciseSlug": "e2e-soccer-touch-rating" }] }] },
+        { "dayKey": "thu", "title": "Soccer All Five (Thu)", "estimatedMinutes": 15, "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "e2e-soccer-sprint" }, { "exerciseSlug": "cone-dribbling", "sets": 3, "reps": 6 }, { "exerciseSlug": "shooting-accuracy" }, { "exerciseSlug": "e2e-soccer-stretch" }, { "exerciseSlug": "e2e-soccer-touch-rating" }] }] },
+        { "dayKey": "fri", "title": "Soccer All Five (Fri)", "estimatedMinutes": 15, "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "e2e-soccer-sprint" }, { "exerciseSlug": "cone-dribbling", "sets": 3, "reps": 6 }, { "exerciseSlug": "shooting-accuracy" }, { "exerciseSlug": "e2e-soccer-stretch" }, { "exerciseSlug": "e2e-soccer-touch-rating" }] }] },
+        { "dayKey": "sat", "title": "Soccer All Five (Sat)", "estimatedMinutes": 15, "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "e2e-soccer-sprint" }, { "exerciseSlug": "cone-dribbling", "sets": 3, "reps": 6 }, { "exerciseSlug": "shooting-accuracy" }, { "exerciseSlug": "e2e-soccer-stretch" }, { "exerciseSlug": "e2e-soccer-touch-rating" }] }] },
+        { "dayKey": "sun", "title": "Soccer All Five (Sun)", "estimatedMinutes": 15, "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "e2e-soccer-sprint" }, { "exerciseSlug": "cone-dribbling", "sets": 3, "reps": 6 }, { "exerciseSlug": "shooting-accuracy" }, { "exerciseSlug": "e2e-soccer-stretch" }, { "exerciseSlug": "e2e-soccer-touch-rating" }] }] }
+      ]
+    },
+    {
+      "week": 2,
+      "days": [
+        { "dayKey": "mon", "title": "Soccer All Five (Mon)", "estimatedMinutes": 15, "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "e2e-soccer-sprint" }, { "exerciseSlug": "cone-dribbling", "sets": 3, "reps": 6 }, { "exerciseSlug": "shooting-accuracy" }, { "exerciseSlug": "e2e-soccer-stretch" }, { "exerciseSlug": "e2e-soccer-touch-rating" }] }] },
+        { "dayKey": "tue", "title": "Soccer All Five (Tue)", "estimatedMinutes": 15, "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "e2e-soccer-sprint" }, { "exerciseSlug": "cone-dribbling", "sets": 3, "reps": 6 }, { "exerciseSlug": "shooting-accuracy" }, { "exerciseSlug": "e2e-soccer-stretch" }, { "exerciseSlug": "e2e-soccer-touch-rating" }] }] },
+        { "dayKey": "wed", "title": "Soccer All Five (Wed)", "estimatedMinutes": 15, "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "e2e-soccer-sprint" }, { "exerciseSlug": "cone-dribbling", "sets": 3, "reps": 6 }, { "exerciseSlug": "shooting-accuracy" }, { "exerciseSlug": "e2e-soccer-stretch" }, { "exerciseSlug": "e2e-soccer-touch-rating" }] }] },
+        { "dayKey": "thu", "title": "Soccer All Five (Thu)", "estimatedMinutes": 15, "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "e2e-soccer-sprint" }, { "exerciseSlug": "cone-dribbling", "sets": 3, "reps": 6 }, { "exerciseSlug": "shooting-accuracy" }, { "exerciseSlug": "e2e-soccer-stretch" }, { "exerciseSlug": "e2e-soccer-touch-rating" }] }] },
+        { "dayKey": "fri", "title": "Soccer All Five (Fri)", "estimatedMinutes": 15, "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "e2e-soccer-sprint" }, { "exerciseSlug": "cone-dribbling", "sets": 3, "reps": 6 }, { "exerciseSlug": "shooting-accuracy" }, { "exerciseSlug": "e2e-soccer-stretch" }, { "exerciseSlug": "e2e-soccer-touch-rating" }] }] },
+        { "dayKey": "sat", "title": "Soccer All Five (Sat)", "estimatedMinutes": 15, "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "e2e-soccer-sprint" }, { "exerciseSlug": "cone-dribbling", "sets": 3, "reps": 6 }, { "exerciseSlug": "shooting-accuracy" }, { "exerciseSlug": "e2e-soccer-stretch" }, { "exerciseSlug": "e2e-soccer-touch-rating" }] }] },
+        { "dayKey": "sun", "title": "Soccer All Five (Sun)", "estimatedMinutes": 15, "blocks": [{ "label": "Main", "exercises": [{ "exerciseSlug": "e2e-soccer-sprint" }, { "exerciseSlug": "cone-dribbling", "sets": 3, "reps": 6 }, { "exerciseSlug": "shooting-accuracy" }, { "exerciseSlug": "e2e-soccer-stretch" }, { "exerciseSlug": "e2e-soccer-touch-rating" }] }] }
+      ]
+    }
+  ],
+  "checkIns": []
+}

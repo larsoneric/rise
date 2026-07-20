@@ -17,6 +17,14 @@ Object.defineProperty(window, "matchMedia", {
   })),
 });
 
+// jsdom lacks ResizeObserver (Mantine SegmentedControl/charts need it)
+class ResizeObserverStub {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
+vi.stubGlobal("ResizeObserver", ResizeObserverStub);
+
 afterEach(() => {
   cleanup();
   localStorage.clear();

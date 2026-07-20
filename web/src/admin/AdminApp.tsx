@@ -19,12 +19,18 @@ import AthletesPage from "./Athletes";
 import ExercisesPage from "./Exercises";
 import MetricsPage from "./Metrics";
 import ProgramsPage from "./Programs";
+import DashboardPage from "./Dashboard";
+import ReportsPage from "./Reports";
+import ThemesPage from "./Themes";
 
 const NAV = [
+  { to: "/admin/dashboard", label: "Dashboard" },
   { to: "/admin/athletes", label: "Athletes" },
   { to: "/admin/exercises", label: "Exercises" },
   { to: "/admin/metrics", label: "Metrics" },
   { to: "/admin/programs", label: "Programs" },
+  { to: "/admin/themes", label: "Themes" },
+  { to: "/admin/reports", label: "Reports" },
 ];
 
 /**
@@ -81,11 +87,14 @@ export default function AdminApp() {
       }
     >
       <Routes>
-        <Route index element={<Navigate to="athletes" replace />} />
+        <Route index element={<Navigate to="dashboard" replace />} />
+        <Route path="dashboard" element={<DashboardPage />} />
         <Route path="athletes" element={<AthletesPage />} />
         <Route path="exercises" element={<ExercisesPage />} />
         <Route path="metrics" element={<MetricsPage />} />
         <Route path="programs" element={<ProgramsPage />} />
+        <Route path="themes" element={<ThemesPage />} />
+        <Route path="reports" element={<ReportsPage />} />
       </Routes>
     </Frame>
   );

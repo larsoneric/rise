@@ -15,6 +15,8 @@ import {
 } from "@mantine/core";
 import { api, type HistoryEntry } from "../api";
 import { StatusBadge } from "./TodaySection";
+import { useRiseTheme } from "../theme/ThemeProvider";
+import ChildShell from "./ChildShell";
 
 /**
  * Child History (M3): past workouts with excused/rescheduled/edited/skipped states
@@ -23,7 +25,7 @@ import { StatusBadge } from "./TodaySection";
  * it until M4's gate logic.
  */
 export default function HistoryPage() {
-  const athleteId = localStorage.getItem("rise.athleteId");
+  const { athleteId } = useRiseTheme();
   const [entries, setEntries] = useState<HistoryEntry[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [excusing, setExcusing] = useState<HistoryEntry | null>(null);
@@ -68,16 +70,11 @@ export default function HistoryPage() {
   };
 
   return (
-    <Container size="xs" py="lg">
+    <ChildShell>
       <Stack gap="md">
-        <Group justify="space-between">
-          <Title order={1} fz="xl">
-            History
-          </Title>
-          <Button component={Link} to="/" variant="subtle" size="compact-sm">
-            Home
-          </Button>
-        </Group>
+        <Title order={1} fz="xl">
+          History
+        </Title>
         {error && <Text c="red">{error}</Text>}
 
         {entries === null ? (
@@ -121,7 +118,12 @@ export default function HistoryPage() {
                   )}
                   {entry.status === "skipped" && (
                     <Text fz="sm" c="orange" mt={4}>
-                      Skipped by check-in ({entry.skipCheckInKey}) — safety first.
+                      Skipped by check-in ({(entry.skipCheckInKey ?? "check-in").replaceAll("_", " ")}) — safety first.
+                    </Text>
+                  )}
+                  {entry.editCount > 0 && entry.result?.editedAt && (
+                    <Text fz="sm" c="grape" mt={4}>
+                      Result corrected {entry.editCount}× — last on {new Date(entry.result.editedAt).toLocaleDateString()}.
                     </Text>
                   )}
                 </div>
@@ -176,6 +178,6 @@ export default function HistoryPage() {
           </Stack>
         </form>
       </Modal>
-    </Container>
+    </ChildShell>
   );
 }
